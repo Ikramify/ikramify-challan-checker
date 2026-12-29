@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vehicle Search — Vehicle Fine Checker by IkramiFy</title>
+<meta name="description" content="Search a registration number by province and get the registering authority with official verification steps.">
+<meta name="theme-color" content="#0F2A44">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vehicle Search — Vehicle Fine Checker by IkramiFy">
+<meta property="og:description" content="Search a registration number by province and get the registering authority with official verification steps.">
+<meta property="og:image" content="https://ikramify.github.io/ikramify-challan-checker/logo.png">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=1">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body data-page="search">
+<a class="skip-link" href="#vehicle">Skip to vehicle search</a>
+<header id="siteHeader">
+  <div class="nav">
+    <a class="brand" href="index.html"><img src="logo.svg" alt="" width="48" height="48" decoding="async"><span>Vehicle Fine Checker<small>by IkramiFy</small></span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button>
+    <nav id="nav" aria-label="Main"><a href="index.html" data-nav="home">Home</a><a href="search.html" data-nav="search">Vehicle Search</a><a href="fine.html" data-nav="fine">Fine Check</a><a href="tax.html" data-nav="tax">Vehicle Tax</a><a href="reminders.html" data-nav="reminders">Reminders</a><a href="history.html" data-nav="history">History</a><a href="faq.html" data-nav="faq">FAQ</a><a href="contact.html" data-nav="contact" class="contact-btn">Contact</a></nav>
+  </div>
+</header>
+<div class="page-hero"><div class="wrap">
+  <div class="breadcrumb"><a href="index.html">Home</a> / Vehicle Search</div>
+  <div class="eyebrow">Vehicle Search</div><h1>Search by registration number</h1><p class="lead">Vehicle records are held separately by each province. Start here and your plate carries over to the fine and tax pages.</p>
+</div></div><main class="wrap" id="main"><section id="vehicle">
+    <div class="sec-head reveal"><div class="eyebrow">Vehicle Details</div><h2>Search by registration number</h2><p>Vehicle records are held separately by each province. Enter the plate number, choose the province — or let the format detect it — and we will show the correct authority, the plate format and the official verification route.</p></div>
+
+    <div class="grid">
+      <div class="card reveal">
+        <h3>Vehicle search</h3><p class="sub">Type the number exactly as it appears on the plate.</p>
+        <label id="provLabel">Province</label>
+        <div class="prov-tabs" id="provTabs" role="group" aria-labelledby="provLabel"></div>
+        <label for="searchPlate">Registration number</label>
+        <input id="searchPlate" placeholder="e.g. LEA-1234" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="searchErr">
+        <div class="err" id="searchErr" role="alert"></div>
+        <label for="searchType">Vehicle type</label>
+        <select id="searchType"><option value="car">Car</option><option value="bike">Motorcycle</option><option value="commercial">Commercial vehicle</option></select>
+        <div class="form-actions">
+          <button class="btn sky" id="searchBtn" type="button">Search Vehicle</button>
+          <button class="btn ghost" id="searchClear" type="button">Clear</button>
+        </div>
+        <p class="note">This search reads the plate format and points you to the official record. It does not access government databases, and no number you type leaves your browser.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Vehicle details</h3><p class="sub">Your search result will appear here.</p>
+        <div class="empty-state" id="vehicleEmpty"><b>No search yet</b>Enter a registration number and press “Search Vehicle”.</div>
+        <div id="vehicleResult" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="sec-head reveal" style="margin-top:40px"><div class="eyebrow">Province Directory</div><h2>Official verification, province by province</h2><p>Each province keeps its own register. Use the authority and steps for the province where the vehicle is registered.</p></div>
+    <div class="table-scroll reveal"><table class="dir"><caption class="sr-only">Official vehicle verification by province</caption>
+      <thead><tr><th>Province</th><th>Plate format</th><th>Registering authority</th><th>How to verify officially</th><th>Official site</th></tr></thead>
+      <tbody id="provDirectory"></tbody>
+    </table></div>
+  </section></main>
+<footer><div class="wrap">
+  <div><b>Vehicle Fine Checker by IkramiFy</b><br>Vehicle search guidance, traffic fine estimates, annual vehicle tax and expiry reminders.<br><nav aria-label="Footer"><a href="index.html" data-nav="home">Home</a><a href="search.html" data-nav="search">Vehicle Search</a><a href="fine.html" data-nav="fine">Fine Check</a><a href="tax.html" data-nav="tax">Vehicle Tax</a><a href="reminders.html" data-nav="reminders">Reminders</a><a href="history.html" data-nav="history">History</a><a href="faq.html" data-nav="faq">FAQ</a><a href="contact.html" data-nav="contact">Contact</a></nav></div>
+  <div>Built by <b>Ikramullah Soomro</b> — DevOps Engineer @ IkramiFy<br>
+  Email: <a href="mailto:ikramifystudio@gmail.com">ikramifystudio@gmail.com</a> · WhatsApp: <a href="https://wa.me/923010226151" target="_blank" rel="noopener">+92 301 0226151</a><br>
+  <a href="https://github.com/Ikramify" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/ikramullah-soomro/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://linktr.ee/ikramportfolio" target="_blank" rel="noopener">Portfolio</a> · <a href="contact.html">Contact</a></div>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+<button class="scroll-down" id="scrollDown" aria-label="Scroll down" title="Scroll down">↓</button>
+<button class="back-top" id="backTop" aria-label="Back to top" title="Back to top">↑</button>
+<script src="assets/app.js?v=1"></script>
+</body>
+</html>

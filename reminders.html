@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reminders — Vehicle Fine Checker by IkramiFy</title>
+<meta name="description" content="Track document expiry dates for vehicle tax, fitness certificate, route permit and driving licence.">
+<meta name="theme-color" content="#0F2A44">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Reminders — Vehicle Fine Checker by IkramiFy">
+<meta property="og:description" content="Track document expiry dates for vehicle tax, fitness certificate, route permit and driving licence.">
+<meta property="og:image" content="https://ikramify.github.io/ikramify-challan-checker/logo.png">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=1">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body data-page="reminders">
+<a class="skip-link" href="#reminder">Skip to reminder check</a>
+<header id="siteHeader">
+  <div class="nav">
+    <a class="brand" href="index.html"><img src="logo.svg" alt="" width="48" height="48" decoding="async"><span>Vehicle Fine Checker<small>by IkramiFy</small></span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button>
+    <nav id="nav" aria-label="Main"><a href="index.html" data-nav="home">Home</a><a href="search.html" data-nav="search">Vehicle Search</a><a href="fine.html" data-nav="fine">Fine Check</a><a href="tax.html" data-nav="tax">Vehicle Tax</a><a href="reminders.html" data-nav="reminders">Reminders</a><a href="history.html" data-nav="history">History</a><a href="faq.html" data-nav="faq">FAQ</a><a href="contact.html" data-nav="contact" class="contact-btn">Contact</a></nav>
+  </div>
+</header>
+<div class="page-hero"><div class="wrap">
+  <div class="breadcrumb"><a href="index.html">Home</a> / Reminders</div>
+  <div class="eyebrow">Reminders</div><h1>Document expiry reminder</h1><p class="lead">Know how many days remain, plus the date to set a reminder — seven days before expiry.</p>
+</div></div><main class="wrap" id="main"><section id="reminder">
+    <div class="sec-head reveal"><div class="eyebrow"><span class="step-tag">Step 3</span>Reminders</div><h2>Document expiry reminder</h2><p>Enter an expiry date and we will tell you how many days remain, plus the date to set a reminder — seven days before expiry.</p></div>
+    <div class="grid">
+      <div class="card reveal">
+        <h3>Expiry date</h3><p class="sub">Works for vehicle tax, fitness, route permit and driving licence renewals.</p>
+        <label for="remType">Document</label>
+        <select id="remType"><option>Annual Vehicle Tax</option><option>Fitness Certificate</option><option>Route Permit</option><option>Driving Licence</option></select>
+        <label for="expiry">Expiry date</label>
+        <input id="expiry" type="date">
+        <div class="form-actions"><button class="btn sky" id="remBtn" type="button">Check Reminder</button></div>
+      </div>
+      <div class="card reveal">
+        <h3>Reminder result</h3><p class="sub">Choose a date and press “Check Reminder”.</p>
+        <div class="empty-state" id="remEmpty"><b>Nothing checked yet</b>Your countdown and reminder date will appear here.</div>
+        <div class="result" id="remResult" aria-live="polite"></div>
+      </div>
+    </div>
+  </section></main>
+<footer><div class="wrap">
+  <div><b>Vehicle Fine Checker by IkramiFy</b><br>Vehicle search guidance, traffic fine estimates, annual vehicle tax and expiry reminders.<br><nav aria-label="Footer"><a href="index.html" data-nav="home">Home</a><a href="search.html" data-nav="search">Vehicle Search</a><a href="fine.html" data-nav="fine">Fine Check</a><a href="tax.html" data-nav="tax">Vehicle Tax</a><a href="reminders.html" data-nav="reminders">Reminders</a><a href="history.html" data-nav="history">History</a><a href="faq.html" data-nav="faq">FAQ</a><a href="contact.html" data-nav="contact">Contact</a></nav></div>
+  <div>Built by <b>Ikramullah Soomro</b> — DevOps Engineer @ IkramiFy<br>
+  Email: <a href="mailto:ikramifystudio@gmail.com">ikramifystudio@gmail.com</a> · WhatsApp: <a href="https://wa.me/923010226151" target="_blank" rel="noopener">+92 301 0226151</a><br>
+  <a href="https://github.com/Ikramify" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/ikramullah-soomro/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://linktr.ee/ikramportfolio" target="_blank" rel="noopener">Portfolio</a> · <a href="contact.html">Contact</a></div>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+<button class="scroll-down" id="scrollDown" aria-label="Scroll down" title="Scroll down">↓</button>
+<button class="back-top" id="backTop" aria-label="Back to top" title="Back to top">↑</button>
+<script src="assets/app.js?v=1"></script>
+</body>
+</html>

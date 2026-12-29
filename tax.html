@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vehicle Tax — Vehicle Fine Checker by IkramiFy</title>
+<meta name="description" content="Calculate the annual vehicle tax by engine size, model year, province and period.">
+<meta name="theme-color" content="#0F2A44">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vehicle Tax — Vehicle Fine Checker by IkramiFy">
+<meta property="og:description" content="Calculate the annual vehicle tax by engine size, model year, province and period.">
+<meta property="og:image" content="https://ikramify.github.io/ikramify-challan-checker/logo.png">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=1">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body data-page="tax">
+<a class="skip-link" href="#tax">Skip to tax calculator</a>
+<header id="siteHeader">
+  <div class="nav">
+    <a class="brand" href="index.html"><img src="logo.svg" alt="" width="48" height="48" decoding="async"><span>Vehicle Fine Checker<small>by IkramiFy</small></span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button>
+    <nav id="nav" aria-label="Main"><a href="index.html" data-nav="home">Home</a><a href="search.html" data-nav="search">Vehicle Search</a><a href="fine.html" data-nav="fine">Fine Check</a><a href="tax.html" data-nav="tax">Vehicle Tax</a><a href="reminders.html" data-nav="reminders">Reminders</a><a href="history.html" data-nav="history">History</a><a href="faq.html" data-nav="faq">FAQ</a><a href="contact.html" data-nav="contact" class="contact-btn">Contact</a></nav>
+  </div>
+</header>
+<div class="page-hero"><div class="wrap">
+  <div class="breadcrumb"><a href="index.html">Home</a> / Vehicle Tax</div>
+  <div class="eyebrow">Vehicle Tax</div><h1>Annual vehicle tax calculator</h1><p class="lead">Older vehicles usually qualify for a discount, which is included in the estimate.</p>
+</div></div><main class="wrap" id="main"><section id="tax">
+    <div class="sec-head reveal"><div class="eyebrow"><span class="step-tag">Step 2</span>Vehicle Tax</div><h2>Annual vehicle tax calculator</h2><p>Enter the engine size and model year to estimate the yearly vehicle tax. Older vehicles usually qualify for a discount, which is included in the estimate.</p></div>
+    <div class="grid">
+      <div class="card reveal">
+        <h3>Tax details</h3><p class="sub">Engine size is printed on the registration book or card (for example, 1300 cc).</p>
+        <div class="row">
+          <div><label for="cc">Engine size (cc)</label><input id="cc" type="number" min="50" max="10000" placeholder="e.g. 1300" inputmode="numeric"></div>
+          <div><label for="modelYear">Model year</label><input id="modelYear" type="number" min="1980" max="2027" placeholder="e.g. 2020" inputmode="numeric"></div>
+        </div>
+        <div class="row">
+          <div><label for="taxRegion">Province</label><select id="taxRegion"><option value="punjab">Punjab</option><option value="sindh">Sindh</option><option value="kpk">Khyber Pakhtunkhwa</option><option value="ict">Islamabad (ICT)</option><option value="balochistan">Balochistan</option></select></div>
+          <div><label for="taxYears">Period</label><select id="taxYears"><option value="1">1 year</option><option value="2">2 years</option><option value="3">3 years</option><option value="5">5 years</option></select></div>
+        </div>
+        <div class="form-actions"><button class="btn" id="tokenBtn" type="button">Calculate Vehicle Tax</button></div>
+      </div>
+      <div class="card reveal">
+        <h3>Tax estimate</h3><p class="sub">If you calculated a fine on the <a href='fine.html'>Fine Check</a> page, the combined total payable is shown here as well.</p>
+        <div class="empty-state" id="tokenEmpty"><b>No tax estimate yet</b>Fill in the engine size and model year to see the amount.</div>
+        <div class="result" id="tokenResult" aria-live="polite"></div>
+      </div>
+    </div>
+  </section></main>
+<footer><div class="wrap">
+  <div><b>Vehicle Fine Checker by IkramiFy</b><br>Vehicle search guidance, traffic fine estimates, annual vehicle tax and expiry reminders.<br><nav aria-label="Footer"><a href="index.html" data-nav="home">Home</a><a href="search.html" data-nav="search">Vehicle Search</a><a href="fine.html" data-nav="fine">Fine Check</a><a href="tax.html" data-nav="tax">Vehicle Tax</a><a href="reminders.html" data-nav="reminders">Reminders</a><a href="history.html" data-nav="history">History</a><a href="faq.html" data-nav="faq">FAQ</a><a href="contact.html" data-nav="contact">Contact</a></nav></div>
+  <div>Built by <b>Ikramullah Soomro</b> — DevOps Engineer @ IkramiFy<br>
+  Email: <a href="mailto:ikramifystudio@gmail.com">ikramifystudio@gmail.com</a> · WhatsApp: <a href="https://wa.me/923010226151" target="_blank" rel="noopener">+92 301 0226151</a><br>
+  <a href="https://github.com/Ikramify" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/ikramullah-soomro/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://linktr.ee/ikramportfolio" target="_blank" rel="noopener">Portfolio</a> · <a href="contact.html">Contact</a></div>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+<button class="scroll-down" id="scrollDown" aria-label="Scroll down" title="Scroll down">↓</button>
+<button class="back-top" id="backTop" aria-label="Back to top" title="Back to top">↑</button>
+<script src="assets/app.js?v=1"></script>
+</body>
+</html>

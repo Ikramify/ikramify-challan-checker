@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fine Check — Vehicle Fine Checker by IkramiFy</title>
+<meta name="description" content="Estimate common traffic fines for cars, motorcycles and commercial vehicles in Pakistani Rupees.">
+<meta name="theme-color" content="#0F2A44">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fine Check — Vehicle Fine Checker by IkramiFy">
+<meta property="og:description" content="Estimate common traffic fines for cars, motorcycles and commercial vehicles in Pakistani Rupees.">
+<meta property="og:image" content="https://ikramify.github.io/ikramify-challan-checker/logo.png">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=1">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body data-page="fine">
+<a class="skip-link" href="#check">Skip to fine check</a>
+<header id="siteHeader">
+  <div class="nav">
+    <a class="brand" href="index.html"><img src="logo.svg" alt="" width="48" height="48" decoding="async"><span>Vehicle Fine Checker<small>by IkramiFy</small></span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button>
+    <nav id="nav" aria-label="Main"><a href="index.html" data-nav="home">Home</a><a href="search.html" data-nav="search">Vehicle Search</a><a href="fine.html" data-nav="fine">Fine Check</a><a href="tax.html" data-nav="tax">Vehicle Tax</a><a href="reminders.html" data-nav="reminders">Reminders</a><a href="history.html" data-nav="history">History</a><a href="faq.html" data-nav="faq">FAQ</a><a href="contact.html" data-nav="contact" class="contact-btn">Contact</a></nav>
+  </div>
+</header>
+<div class="page-hero"><div class="wrap">
+  <div class="breadcrumb"><a href="index.html">Home</a> / Fine Check</div>
+  <div class="eyebrow">Fine Check</div><h1>Estimate your traffic fine</h1><p class="lead">Select every violation that applies. The estimated total appears instantly, combined with your vehicle tax if calculated.</p>
+</div></div><main class="wrap" id="main"><section id="check">
+    <div class="sec-head reveal"><div class="eyebrow"><span class="step-tag">Step 1</span>Fine Check</div><h2>Registration number and fine type</h2><p>Enter the plate number, choose the province, then select every violation that applies. The estimated total appears instantly.</p></div>
+    <div class="grid">
+      <div class="card reveal">
+        <h3>Vehicle details</h3><p class="sub">Examples — Sindh: ABC-123 · Punjab: LEA-1234 · Islamabad: ICT-123</p>
+        <label for="plate">Registration number</label>
+        <input id="plate" placeholder="e.g. ABC-123" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="plateErr">
+        <div class="err" id="plateErr" role="alert"></div>
+        <div class="row">
+          <div><label for="region">Province</label>
+            <select id="region"><option value="sindh">Sindh</option><option value="punjab">Punjab</option><option value="kpk">Khyber Pakhtunkhwa</option><option value="ict">Islamabad (ICT)</option><option value="balochistan">Balochistan</option></select></div>
+          <div><label for="vtype">Vehicle type</label>
+            <select id="vtype"><option value="car">Car</option><option value="bike">Motorcycle</option><option value="commercial">Commercial vehicle</option></select></div>
+        </div>
+        <label id="violLabel">Fine type <small>(select one or more)</small></label>
+        <div class="violations" id="violations" role="group" aria-labelledby="violLabel"></div>
+        <div class="form-actions">
+          <button class="btn sky" id="calcBtn" type="button">Calculate Estimate</button>
+          <button class="btn ghost" id="clearBtn" type="button">Clear</button>
+        </div>
+      </div>
+      <div class="card reveal">
+        <h3>Your estimate</h3><p class="sub">Your result will appear here. Save it and it is added to your <a href='history.html'>history</a>.</p>
+        <div class="empty-state" id="fineEmpty"><b>No estimate yet</b>Select a fine type and press “Calculate Estimate”.</div>
+        <div class="result" id="fineResult" aria-live="polite"></div>
+        <div class="disclaimer"><b>Please note:</b> this is an estimate only. Confirm the actual fine on the official portal for your province. Late payment may add extra charges.</div>
+      </div>
+    </div>
+  </section></main>
+<footer><div class="wrap">
+  <div><b>Vehicle Fine Checker by IkramiFy</b><br>Vehicle search guidance, traffic fine estimates, annual vehicle tax and expiry reminders.<br><nav aria-label="Footer"><a href="index.html" data-nav="home">Home</a><a href="search.html" data-nav="search">Vehicle Search</a><a href="fine.html" data-nav="fine">Fine Check</a><a href="tax.html" data-nav="tax">Vehicle Tax</a><a href="reminders.html" data-nav="reminders">Reminders</a><a href="history.html" data-nav="history">History</a><a href="faq.html" data-nav="faq">FAQ</a><a href="contact.html" data-nav="contact">Contact</a></nav></div>
+  <div>Built by <b>Ikramullah Soomro</b> — DevOps Engineer @ IkramiFy<br>
+  Email: <a href="mailto:ikramifystudio@gmail.com">ikramifystudio@gmail.com</a> · WhatsApp: <a href="https://wa.me/923010226151" target="_blank" rel="noopener">+92 301 0226151</a><br>
+  <a href="https://github.com/Ikramify" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/ikramullah-soomro/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://linktr.ee/ikramportfolio" target="_blank" rel="noopener">Portfolio</a> · <a href="contact.html">Contact</a></div>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+<button class="scroll-down" id="scrollDown" aria-label="Scroll down" title="Scroll down">↓</button>
+<button class="back-top" id="backTop" aria-label="Back to top" title="Back to top">↑</button>
+<script src="assets/app.js?v=1"></script>
+</body>
+</html>

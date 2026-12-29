@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>History — Vehicle Fine Checker by IkramiFy</title>
+<meta name="description" content="Your saved vehicle searches and estimates, stored only in your browser.">
+<meta name="theme-color" content="#0F2A44">
+<meta property="og:type" content="website">
+<meta property="og:title" content="History — Vehicle Fine Checker by IkramiFy">
+<meta property="og:description" content="Your saved vehicle searches and estimates, stored only in your browser.">
+<meta property="og:image" content="https://ikramify.github.io/ikramify-challan-checker/logo.png">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=1">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body data-page="history">
+<a class="skip-link" href="#history">Skip to history</a>
+<header id="siteHeader">
+  <div class="nav">
+    <a class="brand" href="index.html"><img src="logo.svg" alt="" width="48" height="48" decoding="async"><span>Vehicle Fine Checker<small>by IkramiFy</small></span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button>
+    <nav id="nav" aria-label="Main"><a href="index.html" data-nav="home">Home</a><a href="search.html" data-nav="search">Vehicle Search</a><a href="fine.html" data-nav="fine">Fine Check</a><a href="tax.html" data-nav="tax">Vehicle Tax</a><a href="reminders.html" data-nav="reminders">Reminders</a><a href="history.html" data-nav="history">History</a><a href="faq.html" data-nav="faq">FAQ</a><a href="contact.html" data-nav="contact" class="contact-btn">Contact</a></nav>
+  </div>
+</header>
+<div class="page-hero"><div class="wrap">
+  <div class="breadcrumb"><a href="index.html">Home</a> / History</div>
+  <div class="eyebrow">History</div><h1>Your saved records</h1><p class="lead">Records you save on any page appear here. Nothing is sent to a server.</p>
+</div></div><main class="wrap" id="main"><section id="history">
+    <div class="sec-head reveal"><div class="eyebrow">Saved Records</div><h2>Your history</h2><p>Records you save stay in this browser only. Nothing is sent to a server.</p></div>
+    <div class="card reveal">
+      <div class="table-scroll" style="border:0"><table class="hist"><caption class="sr-only">Saved vehicle records</caption><thead><tr><th>Date</th><th>Vehicle / Type</th><th>Detail</th><th>Amount</th><th><span class="sr-only">Remove</span></th></tr></thead><tbody id="histBody"></tbody></table></div>
+      <p class="note" id="histEmpty">No records saved yet. Run a search or calculation on any page and press “Save Record”.</p>
+      <div class="hist-actions">
+        <button class="small-btn" id="copyReport" type="button">Copy Report</button>
+        <button class="small-btn" id="dlReport" type="button">Download Report</button>
+        <button class="small-btn" id="clearHist" type="button">Clear History</button>
+      </div>
+    </div>
+  </section></main>
+<footer><div class="wrap">
+  <div><b>Vehicle Fine Checker by IkramiFy</b><br>Vehicle search guidance, traffic fine estimates, annual vehicle tax and expiry reminders.<br><nav aria-label="Footer"><a href="index.html" data-nav="home">Home</a><a href="search.html" data-nav="search">Vehicle Search</a><a href="fine.html" data-nav="fine">Fine Check</a><a href="tax.html" data-nav="tax">Vehicle Tax</a><a href="reminders.html" data-nav="reminders">Reminders</a><a href="history.html" data-nav="history">History</a><a href="faq.html" data-nav="faq">FAQ</a><a href="contact.html" data-nav="contact">Contact</a></nav></div>
+  <div>Built by <b>Ikramullah Soomro</b> — DevOps Engineer @ IkramiFy<br>
+  Email: <a href="mailto:ikramifystudio@gmail.com">ikramifystudio@gmail.com</a> · WhatsApp: <a href="https://wa.me/923010226151" target="_blank" rel="noopener">+92 301 0226151</a><br>
+  <a href="https://github.com/Ikramify" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/ikramullah-soomro/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://linktr.ee/ikramportfolio" target="_blank" rel="noopener">Portfolio</a> · <a href="contact.html">Contact</a></div>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+<button class="scroll-down" id="scrollDown" aria-label="Scroll down" title="Scroll down">↓</button>
+<button class="back-top" id="backTop" aria-label="Back to top" title="Back to top">↑</button>
+<script src="assets/app.js?v=1"></script>
+</body>
+</html>

@@ -17,13 +17,29 @@ Search a vehicle registration by province, estimate traffic fines, calculate the
 
 The search reads the plate format and routes you to the correct official record. It does not access government databases, and no registration number leaves the browser.
 
+## Pages
+
+Multi-page website with shared header, footer, styles and scripts:
+
+- `index.html` — Home, animated hero and service overview
+- `search.html` — Vehicle search and province directory
+- `fine.html` — Traffic fine estimator
+- `tax.html` — Annual vehicle tax calculator
+- `reminders.html` — Document expiry reminders
+- `history.html` — Saved records and report export
+- `faq.html` — Frequently asked questions
+- `contact.html` — Developer contact and project orders
+- `assets/styles.css` / `assets/app.js` — shared design and logic
+
+Your plate and province carry over between pages, and saved records, fine and tax totals are shared through the browser (localStorage).
+
 ## Design
 
-Official-service look inspired by government and DMV websites: white background, navy and black text, sky-blue accent, simple tables, flat cards and plain typography. No gradients, glass or glow effects. Subtle scroll-reveal motion, count-up result figures, section navigation with scrollspy, responsive mobile layout, and reduced-motion support.
+Official-service look inspired by government and DMV websites: white background, navy and black text, sky-blue accent, simple tables, flat cards and plain typography. No gradients, glass or glow effects. Subtle scroll-reveal motion, count-up result figures, multi-page navigation with an animated hero canvas, responsive mobile layout, and reduced-motion support.
 
 ## Tech
 
-Single-file HTML, CSS and JavaScript. No backend, no build step, no data leaves the browser.
+Multi-page HTML with shared CSS and JavaScript (`assets/`). No backend, no build step, no data leaves the browser.
 
 ## Disclaimer
 
