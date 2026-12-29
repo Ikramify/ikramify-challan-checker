@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vehicle Fine Checker by IkramiFy — Vehicle Search, Fines &amp; Tax</title>
 <meta name="description" content="Search a vehicle registration by province, estimate traffic fines, calculate annual vehicle tax and track document expiry dates. Official verification links for Islamabad, Sindh, Punjab, Khyber Pakhtunkhwa and Balochistan.">
+<meta name="theme-color" content="#0F2A44">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vehicle Fine Checker by IkramiFy">
+<meta property="og:description" content="Search a vehicle registration by province, estimate traffic fines and calculate annual vehicle tax.">
+<meta property="og:url" content="https://ikramify.github.io/ikramify-challan-checker/">
+<meta property="og:image" content="https://ikramify.github.io/ikramify-challan-checker/logo.png">
+<link rel="canonical" href="https://ikramify.github.io/ikramify-challan-checker/">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -211,20 +218,95 @@ footer a{color:#9CD3F5}
 .back-top{position:fixed;right:22px;bottom:24px;z-index:60;width:42px;height:42px;border-radius:50%;border:0;background:#111827;color:#fff;font-size:19px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s ease}
 .back-top.show{opacity:1;pointer-events:auto}
 @media(max-width:880px){.scroll-progress{display:none}.scroll-down{right:16px;bottom:84px}.back-top{right:16px}nav .contact-btn{margin:6px 4px;text-align:center}}
+/* --- Deep refinement: USWDS/DMV service principles ---
+   8px spacing scale, 16px+ body text, WCAG AA contrast, 44px touch
+   targets, task-first hierarchy, plain language, visible focus. */
+:root{--sky:#0369A1;--sky-dark:#075985;--muted:#4B5563;--body:#1F2937}
+::selection{background:var(--sky-light);color:var(--navy)}
+body{font-size:16.5px;text-rendering:optimizeLegibility}
+.skip-link{position:absolute;left:16px;top:-60px;z-index:100;background:var(--navy);color:#fff;padding:12px 18px;border-radius:0 0 8px 8px;font-weight:700;transition:top .18s ease}
+.skip-link:focus{top:0;color:#fff}
+:focus-visible{outline:4px solid #2491ff;outline-offset:2px}
+.wrap,.nav{max-width:1160px;padding-left:24px;padding-right:24px}
+header{box-shadow:0 1px 0 var(--line)}
+.nav{min-height:72px;padding-top:12px;padding-bottom:12px}
+.brand{letter-spacing:-.01em}
+.brand img{width:48px;height:48px}
+nav a{min-height:44px;display:inline-flex;align-items:center;padding:10px 12px}
+.burger{min-width:48px;min-height:48px}
+.hero{padding:64px 0 56px;gap:48px}
+h1{text-wrap:balance;max-width:12ch}
+h2{text-wrap:balance}
+.lead{font-size:18px;line-height:1.65;max-width:62ch}
+.sec-head p{max-width:68ch;line-height:1.65}
+section{padding:56px 0;scroll-margin-top:88px}
+.card,.contact-card,.contact-note{padding:28px}
+.btn{min-height:48px;justify-content:center;padding:13px 24px}
+.btn.sky:hover{background:var(--sky-dark)}
+input,select{min-height:52px;padding:13px 16px;font-size:16px}
+input::placeholder{color:#5B6472;opacity:1}
+label{margin-top:20px}
+.prov-tab{min-height:44px;padding:10px 18px}
+.viol{min-height:64px;padding:14px 16px}
+.small-btn{min-height:44px;padding:10px 18px}
+.del-btn{min-width:44px;min-height:44px}
+.faq button{min-height:56px;padding:18px 20px;font-size:16px}
+.faq .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease,padding .3s ease}
+.faq .ans>div{overflow:hidden}
+.faq.open .ans{grid-template-rows:1fr;max-height:none;padding-bottom:18px}
+.detail-table th,.detail-table td{padding:12px 14px}
+table.dir th,table.hist th{padding:14px}
+table.dir td{padding:16px 14px;line-height:1.55}
+.plate{box-shadow:0 12px 32px rgba(15,42,68,.10)}
+.result .big{letter-spacing:-.02em}
+.contact-list li{padding:14px 0}
+footer{line-height:1.7}
+.scroll-down,.back-top{width:48px;height:48px}
+@media(max-width:1024px){
+  nav{display:none;position:absolute;top:76px;right:16px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;flex-direction:column;box-shadow:0 18px 40px rgba(15,42,68,.16);min-width:240px}
+  nav.open{display:flex}nav a{width:100%}
+  .burger{display:block}
+}
+@media(max-width:880px){
+  .wrap,.nav{padding-left:18px;padding-right:18px}
+  .hero{padding:44px 0 40px;gap:32px}
+  h1{max-width:none}
+  section{padding:44px 0}
+  .card,.contact-card,.contact-note{padding:22px}
+  .plate-wrap{max-width:100%}
+  .cta .btn{flex:1}
+  .detail-table th{width:42%}
+}
+@media(max-width:520px){
+  body{font-size:16px}
+  .brand{font-size:16px}.brand img{width:44px;height:44px}
+  .detail-table,.detail-table tbody,.detail-table tr,.detail-table th,.detail-table td{display:block;width:100%}
+  .detail-table th{border-bottom:0;padding-bottom:4px}
+  .detail-table td{padding-top:4px}
+  .form-actions .btn,.contact-actions .btn{width:100%}
+  .scroll-down{display:none!important}
+}
+@media print{
+  header,.scroll-progress,.scroll-down,.back-top,.toast,.cta,.hist-actions{display:none!important}
+  section{padding:24px 0}.reveal{opacity:1!important;transform:none!important}
+  body{font-size:12pt}a{color:#000;text-decoration:underline}
+}
 </style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
+<a class="skip-link" href="#vehicle">Skip to vehicle search</a>
 <header id="siteHeader">
   <div class="nav">
-    <a class="brand" href="#home"><img src="logo.svg" alt="Vehicle Fine Checker logo"><span>Vehicle Fine Checker<small>by IkramiFy</small></span></a>
-    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+    <a class="brand" href="#home"><img src="logo.svg" alt="" width="48" height="48" decoding="async"><span>Vehicle Fine Checker<small>by IkramiFy</small></span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button>
     <nav id="nav" aria-label="Main">
       <a href="#vehicle">Vehicle Search</a><a href="#check">Fine Check</a><a href="#tax">Vehicle Tax</a><a href="#reminder">Reminders</a><a href="#history">History</a><a href="#faq">FAQ</a><a href="#contact" class="contact-btn">Contact</a>
     </nav>
   </div>
 </header>
 
-<div class="hero-band"><main class="wrap">
+<div class="hero-band"><div class="wrap">
   <div class="hero" id="home">
     <div class="reveal">
       <div class="eyebrow">Registration Search · Traffic Fines · Vehicle Tax</div>
@@ -236,19 +318,19 @@ footer a{color:#9CD3F5}
       <div class="plate"><span id="plateRegion">Pakistan</span><b id="platePreview">ABC-123</b><small>Registration Plate</small></div>
     </div>
   </div>
-</main></div>
+</div></div>
 
-<main class="wrap">
+<main class="wrap" id="main">
   <section id="vehicle">
     <div class="sec-head reveal"><div class="eyebrow">Vehicle Details</div><h2>Search by registration number</h2><p>Vehicle records are held separately by each province. Enter the plate number, choose the province — or let the format detect it — and we will show the correct authority, the plate format and the official verification route.</p></div>
 
     <div class="grid">
       <div class="card reveal">
         <h3>Vehicle search</h3><p class="sub">Type the number exactly as it appears on the plate.</p>
-        <label>Province</label>
-        <div class="prov-tabs" id="provTabs" role="group" aria-label="Choose province"></div>
+        <label id="provLabel">Province</label>
+        <div class="prov-tabs" id="provTabs" role="group" aria-labelledby="provLabel"></div>
         <label for="searchPlate">Registration number</label>
-        <input id="searchPlate" placeholder="e.g. LEA-1234" maxlength="14" autocomplete="off" spellcheck="false">
+        <input id="searchPlate" placeholder="e.g. LEA-1234" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="searchErr">
         <div class="err" id="searchErr" role="alert"></div>
         <label for="searchType">Vehicle type</label>
         <select id="searchType"><option value="car">Car</option><option value="bike">Motorcycle</option><option value="commercial">Commercial vehicle</option></select>
@@ -266,7 +348,7 @@ footer a{color:#9CD3F5}
     </div>
 
     <div class="sec-head reveal" style="margin-top:40px"><div class="eyebrow">Province Directory</div><h2>Official verification, province by province</h2><p>Each province keeps its own register. Use the authority and steps for the province where the vehicle is registered.</p></div>
-    <div class="table-scroll reveal"><table class="dir">
+    <div class="table-scroll reveal"><table class="dir"><caption class="sr-only">Official vehicle verification by province</caption>
       <thead><tr><th>Province</th><th>Plate format</th><th>Registering authority</th><th>How to verify officially</th><th>Official site</th></tr></thead>
       <tbody id="provDirectory"></tbody>
     </table></div>
@@ -278,7 +360,7 @@ footer a{color:#9CD3F5}
       <div class="card reveal">
         <h3>Vehicle details</h3><p class="sub">Examples — Sindh: ABC-123 · Punjab: LEA-1234 · Islamabad: ICT-123</p>
         <label for="plate">Registration number</label>
-        <input id="plate" placeholder="e.g. ABC-123" maxlength="14" autocomplete="off" spellcheck="false">
+        <input id="plate" placeholder="e.g. ABC-123" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="plateErr">
         <div class="err" id="plateErr" role="alert"></div>
         <div class="row">
           <div><label for="region">Province</label>
@@ -286,8 +368,8 @@ footer a{color:#9CD3F5}
           <div><label for="vtype">Vehicle type</label>
             <select id="vtype"><option value="car">Car</option><option value="bike">Motorcycle</option><option value="commercial">Commercial vehicle</option></select></div>
         </div>
-        <label>Fine type <small>(select one or more)</small></label>
-        <div class="violations" id="violations"></div>
+        <label id="violLabel">Fine type <small>(select one or more)</small></label>
+        <div class="violations" id="violations" role="group" aria-labelledby="violLabel"></div>
         <div class="form-actions">
           <button class="btn sky" id="calcBtn" type="button">Calculate Estimate</button>
           <button class="btn ghost" id="clearBtn" type="button">Clear</button>
@@ -347,7 +429,7 @@ footer a{color:#9CD3F5}
   <section id="history">
     <div class="sec-head reveal"><div class="eyebrow">Saved Records</div><h2>Your history</h2><p>Records you save stay in this browser only. Nothing is sent to a server.</p></div>
     <div class="card reveal">
-      <div class="table-scroll" style="border:0"><table class="hist"><thead><tr><th>Date</th><th>Vehicle / Type</th><th>Detail</th><th>Amount</th><th><span class="sr-only">Remove</span></th></tr></thead><tbody id="histBody"></tbody></table></div>
+      <div class="table-scroll" style="border:0"><table class="hist"><caption class="sr-only">Saved vehicle records</caption><thead><tr><th>Date</th><th>Vehicle / Type</th><th>Detail</th><th>Amount</th><th><span class="sr-only">Remove</span></th></tr></thead><tbody id="histBody"></tbody></table></div>
       <p class="note" id="histEmpty">No records saved yet. Run a search or calculation above and press “Save Record”.</p>
       <div class="hist-actions">
         <button class="small-btn" id="copyReport" type="button">Copy Report</button>
@@ -772,7 +854,7 @@ $("clearHist").onclick = () => {
 
 /* FAQ */
 $("faqList").innerHTML = FAQS.map(f =>
-  "<div class='faq reveal'><button type='button' aria-expanded='false'>" + f[0] + "<span class='plus' aria-hidden='true'>+</span></button><div class='ans'>" + f[1] + "</div></div>").join("");
+  "<div class='faq reveal'><button type='button' aria-expanded='false'>" + f[0] + "<span class='plus' aria-hidden='true'>+</span></button><div class='ans'><div>" + f[1] + "</div></div></div>").join("");
 document.querySelectorAll(".faq button").forEach(b => b.onclick = () => {
   const item = b.parentElement, open = item.classList.toggle("open");
   b.setAttribute("aria-expanded", String(open));
@@ -784,19 +866,22 @@ burger.onclick = () => {
   const open = nav.classList.toggle("open");
   burger.setAttribute("aria-expanded", String(open));
 };
+document.addEventListener("keydown", e => { if(e.key === "Escape" && nav.classList.contains("open")){ nav.classList.remove("open"); burger.setAttribute("aria-expanded","false"); burger.focus(); } });
+document.addEventListener("click", e => { if(nav.classList.contains("open") && !nav.contains(e.target) && e.target !== burger){ nav.classList.remove("open"); burger.setAttribute("aria-expanded","false"); } });
 document.querySelectorAll("#nav a").forEach(a => a.onclick = () => {
   nav.classList.remove("open"); burger.setAttribute("aria-expanded", "false");
 });
-const spy = new IntersectionObserver(entries => entries.forEach(e => {
+const spy = ("IntersectionObserver" in window) ? new IntersectionObserver(entries => entries.forEach(e => {
   if(!e.isIntersecting) return;
   document.querySelectorAll("#nav a").forEach(a =>
     a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
-}), {rootMargin:"-40% 0px -55% 0px"});
-["vehicle","check","tax","reminder","history","faq","contact"].forEach(id => { const el = $(id); if(el) spy.observe(el); });
-const io = new IntersectionObserver(entries => entries.forEach(e => {
+}), {rootMargin:"-40% 0px -55% 0px"}) : null;
+if(spy) ["vehicle","check","tax","reminder","history","faq","contact"].forEach(id => { const el = $(id); if(el) spy.observe(el); });
+if(!("IntersectionObserver" in window)){document.querySelectorAll(".reveal").forEach(el=>el.classList.add("in"));}
+const io = ("IntersectionObserver" in window) ? new IntersectionObserver(entries => entries.forEach(e => {
   if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
-}), {threshold:.08});
-document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+}), {threshold:.08}) : null;
+if(io) document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
 syncPlate("", null);
 renderHistory();
@@ -804,7 +889,7 @@ renderHistory();
 if (typeof module !== "undefined") module.exports = {fmt, VIOLATIONS, PROVINCES, PLATE_RULES, normalizePlate, validatePlate, detectProvince, fineTotal, vehicleTax, reminderCalc, FAQS};
 
 /* Scroll helpers */
-(function(){
+if (typeof document !== "undefined") (function(){
   const bar=document.getElementById('scrollBar'), topBtn=document.getElementById('backTop'), downBtn=document.getElementById('scrollDown');
   function onScroll(){
     const h=document.documentElement, max=h.scrollHeight-h.clientHeight;
@@ -814,8 +899,8 @@ if (typeof module !== "undefined") module.exports = {fmt, VIOLATIONS, PROVINCES,
     if(downBtn) downBtn.style.display=(max-h.scrollTop<240)?'none':'block';
   }
   window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
-  if(topBtn) topBtn.onclick=()=>window.scrollTo({top:0,behavior:reducedMotion?'auto':'smooth'});
-  if(downBtn) downBtn.onclick=()=>window.scrollBy({top:window.innerHeight*0.85,behavior:reducedMotion?'auto':'smooth'});
+  if(topBtn) topBtn.onclick=()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  if(downBtn) downBtn.onclick=()=>window.scrollBy({top:window.innerHeight*0.85,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 })();
 </script>
 </body>
