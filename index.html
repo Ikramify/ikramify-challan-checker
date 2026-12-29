@@ -1,117 +1,201 @@
 <!DOCTYPE html>
-<html lang="ur">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IkramiFy Challan Checker — Challan, Token Tax aur Reminder</title>
-<meta name="description" content="Gaari ka number check karein, challan fine estimate, token tax calculator aur expiry reminder — IkramiFy Challan Checker.">
+<title>Vehicle Fine Checker by IkramiFy — Fines, Vehicle Tax &amp; Expiry Reminders</title>
+<meta name="description" content="Check a vehicle registration format, estimate traffic fines, calculate annual vehicle tax and track document expiry dates. Clear estimates in Pakistani Rupees (Rs.), with official verification links.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--sky:#38BDF8;--sky2:#E0F2FE;--sky3:#F0F9FF;--ink:#0B0F14;--muted:#52606D;--line:#BAE6FD;--white:#fff;--ok:#0284C7;--warn:#B45309;--bad:#DC2626;--radius:20px;--shadow:0 18px 45px rgba(2,132,199,.14)}
+:root{
+  --sky:#38BDF8; --sky-dark:#0284C7; --sky-pale:#E0F2FE; --sky-wash:#F0F9FF;
+  --ink:#0B0F14; --body:#1F2937; --muted:#5B6B7A; --line:#D7E6F0; --line-strong:#B9D9EC;
+  --white:#FFFFFF; --ok-bg:#DCFCE7; --ok:#166534; --bad-bg:#FEE2E2; --bad:#B91C1C;
+  --warn-bg:#FFFBEB; --warn-line:#FDE68A; --warn-ink:#78350F;
+  --radius:18px; --shadow:0 10px 30px rgba(11,15,20,.07);
+}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,sans-serif;background:linear-gradient(180deg,#F0F9FF 0,#fff 520px);color:var(--ink);line-height:1.6}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--sky-wash);color:var(--body);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{max-width:1180px;margin:auto;display:flex;align-items:center;gap:18px;padding:13px 20px}
-.brand{display:flex;align-items:center;gap:11px;font-weight:800}
-.brand img{width:44px;height:44px;border-radius:12px;transition:transform .35s}
-.brand:hover img{transform:rotate(-6deg) scale(1.05)}
-.brand small{display:block;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
-nav a{padding:8px 12px;border-radius:999px;font-size:14px;font-weight:600;color:#334155;position:relative}
-nav a:hover,nav a.active{background:var(--ink);color:#fff}
-.burger{display:none;margin-left:auto;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:9px 13px;font-size:18px;cursor:pointer}
-.wrap{max-width:1180px;margin:auto;padding:0 20px}
-.hero{padding:64px 0 38px;display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center}
-.eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:12px;font-weight:800;color:var(--ok)}
-h1,h2{font-family:Fraunces,serif;line-height:1.08;letter-spacing:-.02em}
-h1{font-size:clamp(40px,6vw,68px);margin:12px 0}
-h1 em{color:var(--ok);font-style:italic}
-.lead{color:var(--muted);font-size:18px;max-width:620px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;border-radius:999px;padding:13px 22px;font-weight:800;font-size:15px;transition:transform .2s,box-shadow .2s;background:var(--ink);color:#fff}
-.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(11,15,20,.25)}
-.btn.sky{background:var(--sky);color:var(--ink)}
-.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
-.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700}
-.plate-card{background:var(--ink);color:#fff;border-radius:28px;padding:28px;box-shadow:var(--shadow);transform:rotate(1.2deg);transition:transform .4s}
-.plate-card:hover{transform:rotate(0) translateY(-4px)}
-.plate{background:#fff;color:var(--ink);border:4px solid var(--sky);border-radius:16px;text-align:center;padding:20px 10px;margin:16px 0}
-.plate b{font-size:clamp(34px,5vw,52px);letter-spacing:.12em}
-.plate span{display:block;color:var(--muted);font-weight:700;letter-spacing:.2em;font-size:12px}
+button{font:inherit}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:6px}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:var(--white);border-bottom:1px solid var(--line);transition:box-shadow .25s ease}
+header.scrolled{box-shadow:0 6px 24px rgba(11,15,20,.08)}
+.nav{max-width:1160px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:12px 20px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--ink);line-height:1.25}
+.brand img{width:44px;height:44px;border-radius:12px;transition:transform .3s ease}
+.brand:hover img{transform:rotate(-5deg)}
+.brand small{display:block;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:.09em;text-transform:uppercase}
+nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
+nav a{padding:8px 13px;border-radius:999px;font-size:14px;font-weight:600;color:#334155;transition:background .2s ease,color .2s ease}
+nav a:hover{background:var(--sky-pale);color:var(--ink)}
+nav a.active{background:var(--ink);color:var(--white)}
+.burger{display:none;margin-left:auto;background:var(--ink);color:var(--white);border:0;border-radius:10px;padding:9px 14px;font-size:18px;line-height:1;cursor:pointer}
+
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+
+/* Hero */
+.hero{padding:68px 0 44px;display:grid;grid-template-columns:1.12fr .88fr;gap:40px;align-items:center}
+.eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:12px;font-weight:800;color:var(--sky-dark)}
+h1,h2{font-family:Fraunces,Georgia,serif;color:var(--ink);line-height:1.1;letter-spacing:-.015em;font-weight:700}
+h1{font-size:clamp(40px,5.6vw,64px);margin:14px 0 16px}
+h1 em{color:var(--sky-dark);font-style:italic}
+.lead{color:var(--muted);font-size:18px;max-width:600px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ink);cursor:pointer;border-radius:999px;padding:13px 24px;font-weight:700;font-size:15px;background:var(--ink);color:var(--white);transition:transform .18s ease,background .18s ease,border-color .18s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.sky{background:var(--sky);border-color:var(--sky);color:var(--ink)}
+.btn.sky:hover{background:#22A8E8;border-color:#22A8E8}
+.btn.ghost{background:var(--white);color:var(--ink);border-color:var(--line-strong)}
+.btn.ghost:hover{border-color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px;list-style:none}
+.chip{background:var(--white);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;color:#334155}
+.trust{margin-top:18px;font-size:13.5px;color:var(--muted)}
+.trust b{color:var(--ink)}
+
+.plate-card{background:var(--ink);color:var(--white);border-radius:24px;padding:28px;box-shadow:var(--shadow);transition:transform .35s ease}
+.plate-card:hover{transform:translateY(-4px)}
+.plate-card .card-label{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#CBD5E1}
+.plate{background:var(--white);color:var(--ink);border:4px solid var(--sky);border-radius:14px;text-align:center;padding:18px 10px 14px;margin:16px 0 20px}
+.plate span{display:block;color:var(--muted);font-weight:700;letter-spacing:.22em;font-size:11px;text-transform:uppercase}
+.plate b{display:block;font-size:clamp(34px,5vw,50px);letter-spacing:.1em;line-height:1.2;font-variant-numeric:tabular-nums;transition:opacity .15s ease}
+.plate b.tick{opacity:.25}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
-.stats div{background:rgba(255,255,255,.08);border-radius:14px;padding:12px 4px}
-.stats b{font-size:20px;color:var(--sky)}
-.stats span{display:block;font-size:11px;color:#CBD5E1}
-section{padding:44px 0}
-.sec-head{max-width:720px;margin-bottom:24px}
-h2{font-size:clamp(30px,4vw,44px);margin:8px 0}
+.stats div{background:#16202B;border-radius:12px;padding:14px 4px}
+.stats b{font-size:22px;color:var(--sky);font-variant-numeric:tabular-nums}
+.stats span{display:block;font-size:11.5px;color:#CBD5E1;margin-top:2px}
+.plate-note{margin-top:16px;font-size:13px;color:#94A3B8}
+
+/* Sections */
+section{padding:48px 0}
+.sec-head{max-width:720px;margin-bottom:26px}
+h2{font-size:clamp(30px,4vw,42px);margin:10px 0 10px}
 .sec-head p{color:var(--muted)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 8px 30px rgba(2,132,199,.07)}
-.card h3{font-size:20px;margin-bottom:6px}
-.card p.sub{color:var(--muted);font-size:14px;margin-bottom:18px}
-label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+.step-tag{display:inline-block;background:var(--ink);color:var(--white);border-radius:999px;padding:3px 12px;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-right:8px;vertical-align:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+.card h3{font-size:19px;color:var(--ink);margin-bottom:6px}
+.card p.sub{color:var(--muted);font-size:14px;margin-bottom:8px}
+label{display:block;font-weight:700;font-size:14px;color:var(--ink);margin:16px 0 6px}
 label small{color:var(--muted);font-weight:500}
-input,select{width:100%;padding:13px 15px;border:1.5px solid #CBD5E1;border-radius:13px;font:inherit;background:#fff;transition:border .2s,box-shadow .2s}
-input:focus,select:focus{outline:0;border-color:var(--sky);box-shadow:0 0 0 4px var(--sky2)}
+input,select{width:100%;padding:13px 15px;border:1.5px solid #CBD5E1;border-radius:12px;font:inherit;background:var(--white);color:var(--ink);transition:border-color .2s ease,box-shadow .2s ease}
+input::placeholder{color:#94A3B8}
+input:focus,select:focus{outline:0;border-color:var(--sky-dark);box-shadow:0 0 0 4px var(--sky-pale)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.result{margin-top:20px;background:var(--sky3);border:1px solid var(--line);border-radius:16px;padding:18px;display:none}
-.result.show{display:block;animation:pop .35s ease}
-@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.result .big{font-size:34px;font-weight:800}
-.line{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
-.line:last-child{border:0}
-.badge{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:800;background:var(--sky2);color:#075985}
-.badge.bad{background:#FEE2E2;color:var(--bad)}
-.badge.ok{background:#DCFCE7;color:#166534}
 .err{color:var(--bad);font-size:13px;font-weight:600;margin-top:6px;min-height:18px}
-.note{font-size:13px;color:var(--muted);margin-top:12px}
+.hint{font-size:13px;color:var(--muted);margin-top:6px}
+.form-actions{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+
+/* Violation picker */
 .violations{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
-.viol{border:1.5px solid #E2E8F0;border-radius:14px;padding:12px;cursor:pointer;transition:all .2s;background:#fff;text-align:left;font:inherit}
+.viol{border:1.5px solid #E2E8F0;border-radius:14px;padding:13px 14px;cursor:pointer;background:var(--white);text-align:left;transition:border-color .18s ease,background .18s ease,transform .18s ease}
 .viol:hover{border-color:var(--sky);transform:translateY(-2px)}
-.viol.sel{border-color:var(--ink);background:var(--ink);color:#fff}
-.viol b{display:block;font-size:14px}
-.viol span{font-size:12px;opacity:.75}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:11px 10px;border-bottom:1px solid #E2E8F0;text-align:left}
-th{color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
-.hist-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.small-btn{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;font:inherit;font-size:13px}
-.small-btn:hover{background:var(--sky2)}
-.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.link-card{background:var(--ink);color:#fff;border-radius:var(--radius);padding:24px;transition:transform .25s}
-.link-card:hover{transform:translateY(-4px)}
-.link-card span{color:var(--sky);font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
-.link-card p{color:#CBD5E1;font-size:14px;margin-top:6px}
-.faq{border:1px solid var(--line);border-radius:16px;margin-bottom:10px;background:#fff;overflow:hidden}
-.faq button{width:100%;text-align:left;background:none;border:0;padding:18px 20px;font:inherit;font-weight:800;cursor:pointer;display:flex;justify-content:space-between;gap:14px}
-.faq .ans{max-height:0;overflow:hidden;transition:max-height .35s ease;color:var(--muted);padding:0 20px}
-.faq.open .ans{max-height:220px;padding-bottom:18px}
-.disclaimer{background:#FFFBEB;border:1px solid #FDE68A;border-radius:16px;padding:18px 20px;font-size:14px;color:#78350F}
-footer{background:var(--ink);color:#CBD5E1;padding:42px 0;margin-top:30px}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-footer b{color:#fff}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
-.reveal.in{opacity:1;transform:none}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:13px 22px;border-radius:999px;font-weight:700;z-index:99;transition:transform .35s;box-shadow:var(--shadow)}
+.viol:active{transform:scale(.98)}
+.viol.sel{border-color:var(--ink);background:var(--ink);color:var(--white)}
+.viol b{display:block;font-size:14px;line-height:1.35}
+.viol span{font-size:12.5px;color:var(--muted)}
+.viol.sel span{color:#CBD5E1}
+.viol .check{float:right;font-weight:800;color:var(--sky);opacity:0;transition:opacity .15s ease}
+.viol.sel .check{opacity:1}
+
+/* Results */
+.result{margin-top:20px;background:var(--sky-wash);border:1px solid var(--line);border-radius:16px;padding:20px;display:none}
+.result.show{display:block;animation:rise .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.result .big{font-size:36px;font-weight:800;color:var(--ink);line-height:1.2;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.result .big small{font-size:15px;font-weight:600;color:var(--muted)}
+.line{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px dashed var(--line-strong);font-size:14px}
+.line:last-of-type{border-bottom:0}
+.line.total{font-weight:800;color:var(--ink);border-top:2px solid var(--ink);border-bottom:0;margin-top:4px;padding-top:12px}
+.badge{display:inline-block;padding:3px 12px;border-radius:999px;font-size:12px;font-weight:800;background:var(--sky-pale);color:#075985}
+.badge.bad{background:var(--bad-bg);color:var(--bad)}
+.badge.ok{background:var(--ok-bg);color:var(--ok)}
+.note{font-size:13.5px;color:var(--muted);margin-top:10px}
+.empty-state{border:1.5px dashed var(--line-strong);border-radius:16px;padding:26px 20px;text-align:center;color:var(--muted);font-size:14px;margin-top:20px;background:var(--white)}
+.empty-state b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+.disclaimer{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:16px;padding:18px 20px;font-size:14px;color:var(--warn-ink);margin-top:18px}
+.disclaimer b{color:#92400E}
+
+/* History */
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+th,td{padding:12px 10px;border-bottom:1px solid #E2E8F0;text-align:left;vertical-align:top}
+th{color:var(--muted);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase}
+tbody tr{transition:background .15s ease}
+tbody tr:hover{background:var(--sky-wash)}
+td.amount{font-weight:800;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hist-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.small-btn{border:1.5px solid var(--line-strong);background:var(--white);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;font-size:13px;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.small-btn:hover{background:var(--sky-pale);border-color:var(--sky)}
+.small-btn:active{transform:scale(.97)}
+.del-btn{border:0;background:none;color:var(--muted);cursor:pointer;font-size:15px;padding:2px 8px;border-radius:8px}
+.del-btn:hover{color:var(--bad);background:var(--bad-bg)}
+
+/* Official links */
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.link-card{background:var(--ink);color:var(--white);border-radius:var(--radius);padding:24px;display:block;transition:transform .25s ease,background .25s ease}
+.link-card:hover{transform:translateY(-4px);background:#131C26}
+.link-card span{color:var(--sky);font-weight:800;font-size:12px;letter-spacing:.11em;text-transform:uppercase}
+.link-card h3{margin:8px 0 6px;font-size:18px}
+.link-card p{color:#CBD5E1;font-size:14px}
+.link-card .go{margin-top:14px;font-size:13.5px;font-weight:700;color:var(--sky)}
+
+/* FAQ */
+.faq{border:1px solid var(--line);border-radius:16px;margin-bottom:10px;background:var(--white);overflow:hidden}
+.faq button{width:100%;text-align:left;background:none;border:0;padding:18px 20px;font-weight:700;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.faq button .plus{font-size:20px;font-weight:600;color:var(--sky-dark);transition:transform .3s ease;flex:none}
+.faq.open button .plus{transform:rotate(45deg)}
+.faq .ans{max-height:0;overflow:hidden;transition:max-height .35s ease;color:var(--muted);padding:0 20px;font-size:14.5px}
+.faq.open .ans{max-height:260px;padding-bottom:18px}
+
+/* Footer / toast */
+footer{background:var(--ink);color:#CBD5E1;padding:44px 0;margin-top:36px;font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{color:var(--white)}
+footer a{text-decoration:underline;text-underline-offset:3px}
+footer a:hover{color:var(--sky)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:var(--ink);color:var(--white);padding:13px 24px;border-radius:999px;font-weight:700;font-size:14.5px;z-index:99;transition:transform .35s cubic-bezier(.2,.9,.3,1.2);box-shadow:0 14px 34px rgba(11,15,20,.25);max-width:calc(100vw - 32px);text-align:center}
 .toast.show{transform:translate(-50%,0)}
-@media(max-width:860px){.hero,.grid{grid-template-columns:1fr}nav{display:none;position:absolute;top:70px;right:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;flex-direction:column;box-shadow:var(--shadow)}nav.open{display:flex}.burger{display:block}.row,.violations{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+
+/* Reveal on scroll */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.06s}.reveal.d2{transition-delay:.12s}.reveal.d3{transition-delay:.18s}
+
+@media(max-width:880px){
+  .hero,.grid{grid-template-columns:1fr}
+  .hero{padding-top:44px}
+  nav{display:none;position:absolute;top:68px;right:16px;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:10px;flex-direction:column;box-shadow:var(--shadow);min-width:210px}
+  nav.open{display:flex}
+  .burger{display:block}
+  .row{grid-template-columns:1fr}
+  section{padding:36px 0}
+  .card{padding:22px}
+}
+@media(max-width:520px){.violations{grid-template-columns:1fr}.stats b{font-size:19px}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
-<header>
+<header id="siteHeader">
   <div class="nav">
-    <a class="brand" href="#home"><img src="logo.svg" alt="IkramiFy Challan Checker logo"><span>Challan Checker<small>by IkramiFy</small></span></a>
-    <button class="burger" id="burger" aria-label="Menu">☰</button>
-    <nav id="nav">
-      <a href="#home">Home</a><a href="#check">Challan Check</a><a href="#token">Token Tax</a><a href="#reminder">Reminder</a><a href="#history">History</a><a href="#faq">FAQ</a>
+    <a class="brand" href="#home"><img src="logo.svg" alt="Vehicle Fine Checker logo"><span>Vehicle Fine Checker<small>by IkramiFy</small></span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav id="nav" aria-label="Main">
+      <a href="#home">Home</a><a href="#check">Fine Check</a><a href="#tax">Vehicle Tax</a><a href="#reminder">Reminders</a><a href="#history">History</a><a href="#official">Official Links</a><a href="#faq">FAQ</a>
     </nav>
   </div>
 </header>
@@ -119,247 +203,391 @@ footer b{color:#fff}
 <main class="wrap">
   <div class="hero" id="home">
     <div class="reveal">
-      <div class="eyebrow">Gaari · Challan · Token Tax</div>
-      <h1>Challan ka hisaab, <em>ab asaan.</em></h1>
-      <p class="lead">Gaari ka number likhein, plate format check karein, challan fine ka estimate lein, token tax calculate karein aur expiry reminder set karein — sab aik jagah, Roman Urdu mein.</p>
-      <div class="cta"><a class="btn sky" href="#check">Challan Check Karein →</a><a class="btn ghost" href="#token">Token Tax Calculator</a></div>
-      <div class="chips"><span class="chip">Sindh</span><span class="chip">Punjab</span><span class="chip">KPK</span><span class="chip">Islamabad ICT</span><span class="chip">Estimate + Official Links</span></div>
+      <div class="eyebrow">Traffic Fines · Vehicle Tax · Expiry Dates</div>
+      <h1>Know what your vehicle owes, <em>before you pay.</em></h1>
+      <p class="lead">Enter a registration number, estimate common traffic fines, calculate the annual vehicle tax and keep track of document expiry dates — all in one place, with amounts shown clearly in Pakistani Rupees (Rs.).</p>
+      <div class="cta"><a class="btn sky" href="#check">Estimate a Fine →</a><a class="btn ghost" href="#tax">Vehicle Tax Calculator</a></div>
+      <ul class="chips"><li class="chip">Sindh</li><li class="chip">Punjab</li><li class="chip">Khyber Pakhtunkhwa</li><li class="chip">Islamabad (ICT)</li><li class="chip">Official verification links</li></ul>
+      <p class="trust">Built for drivers in <b>Pakistan</b>, presented to an international standard. Every figure is an estimate — always confirm on the official portal before paying.</p>
     </div>
-    <div class="plate-card reveal">
-      <b>Number Plate Preview</b>
-      <div class="plate"><span id="plateRegion">PAKISTAN</span><b id="platePreview">ABC-123</b></div>
+    <div class="plate-card reveal d1" aria-label="Registration plate preview">
+      <div class="card-label">Registration Plate Preview</div>
+      <div class="plate"><span id="plateRegion">Pakistan</span><b id="platePreview">ABC-123</b></div>
       <div class="stats">
-        <div><b>8</b><span>Challan Types</span></div>
+        <div><b>8</b><span>Fine types</span></div>
         <div><b>4</b><span>Regions</span></div>
-        <div><b>1</b><span>Total Hisaab</span></div>
+        <div><b>Rs.</b><span>Clear totals</span></div>
       </div>
-      <p class="note" style="color:#94A3B8">Fine amounts estimate hain — official website se lazmi verify karein.</p>
+      <p class="plate-note">Type your registration number below and this plate updates as you go.</p>
     </div>
   </div>
 
   <section id="check">
-    <div class="sec-head reveal"><div class="eyebrow">Step 1 · Challan Check</div><h2>Gaari ka number aur challan type</h2><p>Plate number likhein, region select karein, phir jo violation hua woh choose karein. Fine estimate foran mil jayega.</p></div>
+    <div class="sec-head reveal"><div class="eyebrow"><span class="step-tag">Step 1</span>Fine Check</div><h2>Registration number and fine type</h2><p>Enter the plate number, choose the region, then select every violation that applies. The estimated total appears instantly.</p></div>
     <div class="grid">
       <div class="card reveal">
-        <h3>🚗 Vehicle Details</h3><p class="sub">Misal: Sindh ABC-123 · Punjab LEA-1234 · ICT ICT-123</p>
-        <label>Gaari ka Number <small>(Vehicle Number)</small></label>
-        <input id="plate" placeholder="ABC-123" maxlength="12" autocomplete="off">
-        <div class="err" id="plateErr"></div>
+        <h3>Vehicle details</h3><p class="sub">Examples — Sindh: ABC-123 · Punjab: LEA-1234 · Islamabad: ICT-123</p>
+        <label for="plate">Registration number</label>
+        <input id="plate" placeholder="e.g. ABC-123" maxlength="12" autocomplete="off" spellcheck="false">
+        <div class="err" id="plateErr" role="alert"></div>
         <div class="row">
-          <div><label>Region / Province</label>
-            <select id="region"><option value="sindh">Sindh</option><option value="punjab">Punjab</option><option value="kpk">KPK</option><option value="ict">Islamabad (ICT)</option></select></div>
-          <div><label>Vehicle Type</label>
-            <select id="vtype"><option value="car">Car</option><option value="bike">Motorcycle</option><option value="commercial">Commercial</option></select></div>
+          <div><label for="region">Region / province</label>
+            <select id="region"><option value="sindh">Sindh</option><option value="punjab">Punjab</option><option value="kpk">Khyber Pakhtunkhwa</option><option value="ict">Islamabad (ICT)</option></select></div>
+          <div><label for="vtype">Vehicle type</label>
+            <select id="vtype"><option value="car">Car</option><option value="bike">Motorcycle</option><option value="commercial">Commercial vehicle</option></select></div>
         </div>
-        <label>Challan Type select karein <small>(aik ya zyada)</small></label>
+        <label>Fine type <small>(select one or more)</small></label>
         <div class="violations" id="violations"></div>
-        <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
-          <button class="btn sky" id="calcBtn">Hisaab Lagao</button>
-          <button class="btn ghost" id="clearBtn">Clear</button>
+        <div class="form-actions">
+          <button class="btn sky" id="calcBtn" type="button">Calculate Estimate</button>
+          <button class="btn ghost" id="clearBtn" type="button">Clear</button>
         </div>
       </div>
-      <div class="card reveal">
-        <h3>🧾 Aapka Estimate</h3><p class="sub">Result yahan ayega. Save karne se history mein add ho jayega.</p>
-        <div class="result" id="challanResult"></div>
-        <div class="disclaimer" style="margin-top:18px"><b>Note:</b> Yeh sirf estimate hai. Asal challan amount official e-challan website ya traffic police se verify karein. Late payment par extra charges lag sakte hain.</div>
+      <div class="card reveal d1">
+        <h3>Your estimate</h3><p class="sub">Your result will appear here. Save it and it is added to your history below.</p>
+        <div class="empty-state" id="fineEmpty"><b>No estimate yet</b>Select a fine type and press “Calculate Estimate”.</div>
+        <div class="result" id="fineResult" aria-live="polite"></div>
+        <div class="disclaimer"><b>Please note:</b> this is an estimate only. Confirm the actual fine on the official e-challan portal or with the traffic police. Late payment may add extra charges.</div>
       </div>
     </div>
   </section>
 
-  <section id="token">
-    <div class="sec-head reveal"><div class="eyebrow">Step 2 · Token Tax</div><h2>Token tax calculator</h2><p>Engine cc aur gaari ka model year likhein — saalana token tax ka estimate mil jayega.</p></div>
+  <section id="tax">
+    <div class="sec-head reveal"><div class="eyebrow"><span class="step-tag">Step 2</span>Vehicle Tax</div><h2>Annual vehicle tax calculator</h2><p>Enter the engine size and model year to estimate the yearly token tax. Older vehicles usually qualify for a discount, which is included in the estimate.</p></div>
     <div class="grid">
       <div class="card reveal">
-        <h3>💰 Token Tax Details</h3><p class="sub">Purani gaari par aksar discount milta hai, estimate mein shamil hai.</p>
+        <h3>Tax details</h3><p class="sub">Engine size is printed on the registration book (for example, 1300 cc).</p>
         <div class="row">
-          <div><label>Engine (cc)</label><input id="cc" type="number" min="50" max="10000" placeholder="1300"></div>
-          <div><label>Model Year</label><input id="modelYear" type="number" min="1980" max="2027" placeholder="2020"></div>
+          <div><label for="cc">Engine size (cc)</label><input id="cc" type="number" min="50" max="10000" placeholder="e.g. 1300" inputmode="numeric"></div>
+          <div><label for="modelYear">Model year</label><input id="modelYear" type="number" min="1980" max="2027" placeholder="e.g. 2020" inputmode="numeric"></div>
         </div>
         <div class="row">
-          <div><label>Province</label><select id="taxRegion"><option value="punjab">Punjab</option><option value="sindh">Sindh</option><option value="kpk">KPK</option><option value="ict">Islamabad (ICT)</option></select></div>
-          <div><label>Kitne saal ka tax?</label><select id="taxYears"><option value="1">1 Saal</option><option value="2">2 Saal</option><option value="3">3 Saal</option><option value="5">5 Saal</option></select></div>
+          <div><label for="taxRegion">Province</label><select id="taxRegion"><option value="punjab">Punjab</option><option value="sindh">Sindh</option><option value="kpk">Khyber Pakhtunkhwa</option><option value="ict">Islamabad (ICT)</option></select></div>
+          <div><label for="taxYears">Period</label><select id="taxYears"><option value="1">1 year</option><option value="2">2 years</option><option value="3">3 years</option><option value="5">5 years</option></select></div>
         </div>
-        <div style="margin-top:20px"><button class="btn" id="tokenBtn">Token Tax Calculate Karein</button></div>
+        <div class="form-actions"><button class="btn" id="tokenBtn" type="button">Calculate Vehicle Tax</button></div>
       </div>
-      <div class="card reveal">
-        <h3>📊 Token Tax Estimate</h3><p class="sub">Challan + token mila kar total payable bhi yahan show hoga.</p>
-        <div class="result" id="tokenResult"></div>
+      <div class="card reveal d1">
+        <h3>Tax estimate</h3><p class="sub">If you calculated a fine above, the combined total payable is shown here as well.</p>
+        <div class="empty-state" id="tokenEmpty"><b>No tax estimate yet</b>Fill in the engine size and model year to see the amount.</div>
+        <div class="result" id="tokenResult" aria-live="polite"></div>
       </div>
     </div>
   </section>
 
   <section id="reminder">
-    <div class="sec-head reveal"><div class="eyebrow">Step 3 · Reminder</div><h2>Expiry reminder</h2><p>Token tax ya fitness expiry date likhein — kitne din baaki hain aur reminder date kya hogi, hum bata denge.</p></div>
+    <div class="sec-head reveal"><div class="eyebrow"><span class="step-tag">Step 3</span>Reminders</div><h2>Document expiry reminder</h2><p>Enter an expiry date and we will tell you how many days remain, plus the date to set a reminder — seven days before expiry.</p></div>
     <div class="grid">
       <div class="card reveal">
-        <h3>⏰ Expiry Date</h3><p class="sub">Reminder expiry se 7 din pehle ka set karein calendar mein.</p>
-        <label>Kis cheez ki expiry hai?</label>
-        <select id="remType"><option>Token Tax</option><option>Fitness Certificate</option><option>Route Permit</option><option>Driving License</option></select>
-        <label>Expiry Date</label>
+        <h3>Expiry date</h3><p class="sub">Works for tax, fitness, route permit and driving licence renewals.</p>
+        <label for="remType">Document</label>
+        <select id="remType"><option>Annual Vehicle Tax</option><option>Fitness Certificate</option><option>Route Permit</option><option>Driving Licence</option></select>
+        <label for="expiry">Expiry date</label>
         <input id="expiry" type="date">
-        <div style="margin-top:20px"><button class="btn sky" id="remBtn">Reminder Check Karein</button></div>
+        <div class="form-actions"><button class="btn sky" id="remBtn" type="button">Check Reminder</button></div>
       </div>
-      <div class="card reveal">
-        <h3>📅 Reminder Result</h3><p class="sub">Date select karke check karein.</p>
-        <div class="result" id="remResult"></div>
+      <div class="card reveal d1">
+        <h3>Reminder result</h3><p class="sub">Choose a date and press “Check Reminder”.</p>
+        <div class="empty-state" id="remEmpty"><b>Nothing checked yet</b>Your countdown and reminder date will appear here.</div>
+        <div class="result" id="remResult" aria-live="polite"></div>
       </div>
     </div>
   </section>
 
   <section id="history">
-    <div class="sec-head reveal"><div class="eyebrow">Saved Records</div><h2>Meri history</h2><p>Aapke saved challan aur token records is browser mein mehfooz hain.</p></div>
+    <div class="sec-head reveal"><div class="eyebrow">Saved Records</div><h2>Your history</h2><p>Records you save stay in this browser only. Nothing is sent to a server.</p></div>
     <div class="card reveal">
-      <div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Number / Type</th><th>Detail</th><th>Amount</th><th></th></tr></thead><tbody id="histBody"></tbody></table></div>
-      <p class="note" id="histEmpty">Abhi koi record save nahi hai. Upar hisaab lagakar "Save Karein" dabayein.</p>
+      <div class="table-scroll"><table><thead><tr><th>Date</th><th>Vehicle / Type</th><th>Detail</th><th>Amount</th><th><span class="sr-only">Remove</span></th></tr></thead><tbody id="histBody"></tbody></table></div>
+      <p class="note" id="histEmpty">No records saved yet. Run a calculation above and press “Save Record”.</p>
       <div class="hist-actions">
-        <button class="small-btn" id="copyReport">📋 Report Copy Karein</button>
-        <button class="small-btn" id="dlReport">⬇ Report Download</button>
-        <button class="small-btn" id="clearHist">History Clear</button>
+        <button class="small-btn" id="copyReport" type="button">Copy Report</button>
+        <button class="small-btn" id="dlReport" type="button">Download Report</button>
+        <button class="small-btn" id="clearHist" type="button">Clear History</button>
       </div>
     </div>
   </section>
 
-  <section>
-    <div class="sec-head reveal"><div class="eyebrow">Official Verification</div><h2>Official websites</h2><p>Asal challan check aur payment hamesha official website se karein.</p></div>
+  <section id="official">
+    <div class="sec-head reveal"><div class="eyebrow">Official Verification</div><h2>Official resources</h2><p>Always check and pay the actual fine through the official channel for your region. These links open the relevant authority in a new tab.</p></div>
     <div class="links">
-      <a class="link-card reveal" href="https://echallan.psca.gop.pk/" target="_blank" rel="noopener"><span>Punjab E-Challan</span><h3>PSCA E-Challan</h3><p>Punjab Safe Cities — gaari number se challan check karein.</p></a>
-      <a class="link-card reveal" href="https://sindhpolice.gov.pk/" target="_blank" rel="noopener"><span>Sindh Traffic Police</span><h3>Sindh Police</h3><p>Karachi / Sindh challan maloomat aur traffic updates.</p></a>
-      <a class="link-card reveal" href="https://ictp.gov.pk/" target="_blank" rel="noopener"><span>Islamabad Traffic Police</span><h3>ICT Police</h3><p>Islamabad challan aur license services.</p></a>
-      <a class="link-card reveal" href="https://kptrafficpolice.gov.pk/" target="_blank" rel="noopener"><span>KPK Traffic Police</span><h3>KP Traffic Police</h3><p>Khyber Pakhtunkhwa traffic challan maloomat.</p></a>
+      <a class="link-card reveal" href="https://echallan.psca.gop.pk/" target="_blank" rel="noopener"><span>Punjab · E-Challan</span><h3>PSCA E-Challan Portal</h3><p>Punjab Safe Cities Authority — check fines by registration number.</p><div class="go">Open official portal →</div></a>
+      <a class="link-card reveal d1" href="https://sindhpolice.gov.pk/" target="_blank" rel="noopener"><span>Sindh · Traffic Police</span><h3>Sindh Police</h3><p>Karachi and Sindh traffic information, notices and updates.</p><div class="go">Open official site →</div></a>
+      <a class="link-card reveal d2" href="https://ictp.gov.pk/" target="_blank" rel="noopener"><span>Islamabad · Traffic Police</span><h3>ICT Police</h3><p>Islamabad traffic fines and driving licence services.</p><div class="go">Open official site →</div></a>
+      <a class="link-card reveal d3" href="https://kptrafficpolice.gov.pk/" target="_blank" rel="noopener"><span>Khyber Pakhtunkhwa</span><h3>KP Traffic Police</h3><p>Traffic fine information for Khyber Pakhtunkhwa.</p><div class="go">Open official site →</div></a>
     </div>
   </section>
 
   <section id="faq">
-    <div class="sec-head reveal"><div class="eyebrow">Sawal Jawab</div><h2>Aksar poochay janay walay sawal</h2></div>
+    <div class="sec-head reveal"><div class="eyebrow">Questions</div><h2>Frequently asked questions</h2></div>
     <div id="faqList"></div>
-    <div class="disclaimer" style="margin-top:20px"><b>Disclaimer:</b> IkramiFy Challan Checker aik estimate tool hai, government website nahi. Fine aur token tax amounts waqt ke saath badal sakte hain. Payment se pehle official website ya mutaliqa traffic police / excise office se lazmi verify karein.</div>
+    <div class="disclaimer"><b>Disclaimer:</b> Vehicle Fine Checker by IkramiFy is an estimation tool, not a government website. Fine and tax amounts change over time and vary by region and vehicle class. Before paying, verify the exact amount on the official portal or with your regional traffic police or excise office.</div>
   </section>
 </main>
 
 <footer><div class="wrap">
-  <div><b>IkramiFy Challan Checker</b><br>Gaari challan, token tax aur reminder — Roman Urdu mein.</div>
-  <div>Banaya gaya by <b>Ikramullah Soomro</b> · IkramiFy<br><a href="https://github.com/Ikramify" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/ikramullah-soomro/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://linktr.ee/ikramportfolio" target="_blank" rel="noopener">Portfolio</a></div>
+  <div><b>Vehicle Fine Checker by IkramiFy</b><br>Traffic fine estimates, annual vehicle tax and expiry reminders.</div>
+  <div>Built by <b>Ikramullah Soomro</b> · IkramiFy<br><a href="https://github.com/Ikramify" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/ikramullah-soomro/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://linktr.ee/ikramportfolio" target="_blank" rel="noopener">Portfolio</a></div>
 </div></footer>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 "use strict";
-const $=id=>document.getElementById(id);
-const fmt=n=>"Rs. "+Math.round(n).toLocaleString("en-PK");
-const VIOLATIONS=[
- {id:"speed",ur:"Over Speeding",en:"Speed limit se zyada",car:2000,bike:1000,commercial:5000},
- {id:"signal",ur:"Signal Torna",en:"Red light jump",car:2000,bike:1000,commercial:3000},
- {id:"parking",ur:"Ghalat Parking",en:"No-parking zone",car:1000,bike:500,commercial:2000},
- {id:"helmet",ur:"Helmet Nahi Pehna",en:"Bike helmet",car:0,bike:1000,commercial:0},
- {id:"seatbelt",ur:"Seat Belt Nahi",en:"Seat belt violation",car:1000,bike:0,commercial:2000},
- {id:"mobile",ur:"Mobile Use Driving",en:"Phone while driving",car:2000,bike:1000,commercial:5000},
- {id:"wrongway",ur:"Wrong Way / One Way",en:"Wrong direction",car:2000,bike:1000,commercial:5000},
- {id:"overload",ur:"Overloading",en:"Zyada load / sawari",car:3000,bike:1000,commercial:10000}
+/* ---------- Pure logic (also exercised by the test suite) ---------- */
+const fmt = n => "Rs. " + Math.round(n).toLocaleString("en-PK");
+const VIOLATIONS = [
+  {id:"speed",    name:"Over-speeding",            detail:"Driving above the speed limit", car:2000, bike:1000, commercial:5000},
+  {id:"signal",   name:"Red-light violation",      detail:"Crossing on a red signal",      car:2000, bike:1000, commercial:3000},
+  {id:"parking",  name:"Illegal parking",          detail:"Parking in a no-parking zone",  car:1000, bike:500,  commercial:2000},
+  {id:"helmet",   name:"No helmet",                detail:"Riding without a helmet",       car:0,    bike:1000, commercial:0},
+  {id:"seatbelt", name:"No seat belt",             detail:"Driving without a seat belt",   car:1000, bike:0,    commercial:2000},
+  {id:"mobile",   name:"Phone use while driving",  detail:"Handheld phone at the wheel",   car:2000, bike:1000, commercial:5000},
+  {id:"wrongway", name:"Wrong-way driving",        detail:"Driving against traffic flow",  car:2000, bike:1000, commercial:5000},
+  {id:"overload", name:"Overloading",              detail:"Excess load or passengers",     car:3000, bike:1000, commercial:10000}
 ];
-const PLATE_RULES={
- sindh:{label:"Sindh",re:/^[A-Z]{3}-\d{3}$/,hint:"Sindh format: ABC-123"},
- punjab:{label:"Punjab",re:/^([A-Z]{3}-\d{4}|[A-Z]{3}-\d{2}-\d{4}|[A-Z]{2,3}-\d{3,4})$/,hint:"Punjab format: LEA-1234 ya ABC-12-3456"},
- kpk:{label:"KPK",re:/^[A-Z]{2,3}-\d{3,4}$/,hint:"KPK format: AB-1234 ya ABC-123"},
- ict:{label:"Islamabad ICT",re:/^(ICT|ID[A-Z]?)-\d{3,4}$/,hint:"ICT format: ICT-123 ya IDA-1234"}
+const PLATE_RULES = {
+  sindh:  {label:"Sindh",                re:/^[A-Z]{3}-\d{3}$/,                                   hint:"Sindh format looks like ABC-123."},
+  punjab: {label:"Punjab",               re:/^([A-Z]{3}-\d{4}|[A-Z]{3}-\d{2}-\d{4}|[A-Z]{2,3}-\d{3,4})$/, hint:"Punjab format looks like LEA-1234 or ABC-12-3456."},
+  kpk:    {label:"Khyber Pakhtunkhwa",   re:/^[A-Z]{2,3}-\d{3,4}$/,                               hint:"Khyber Pakhtunkhwa format looks like AB-1234 or ABC-123."},
+  ict:    {label:"Islamabad (ICT)",      re:/^(ICT|ID[A-Z]?)-\d{3,4}$/,                           hint:"Islamabad format looks like ICT-123 or IDA-1234."}
 };
-function normalizePlate(v){return (v||"").toUpperCase().replace(/\s+/g,"").replace(/([A-Z]+)(\d)/,"$1-$2")}
-function validatePlate(plate,region){const p=normalizePlate(plate);const rule=PLATE_RULES[region];if(!p)return{ok:false,plate:p,msg:"Gaari ka number likhein."};if(!rule||!rule.re.test(p))return{ok:false,plate:p,msg:"Format sahi nahi. "+(rule?rule.hint:"")};return{ok:true,plate:p,msg:"Format theek hai — "+rule.label}}
-function challanTotal(ids,vtype){let total=0;const items=[];ids.forEach(id=>{const v=VIOLATIONS.find(x=>x.id===id);if(!v)return;const amt=v[vtype]||0;items.push({name:v.ur,amount:amt});total+=amt});return{total,items}}
-function tokenTax(cc,year,region,years,nowYear){
- cc=+cc;year=+year;years=+years||1;nowYear=nowYear||new Date().getFullYear();
- if(!cc||cc<50||cc>10000)return{ok:false,msg:"Engine cc sahi likhein (50–10000)."};
- if(!year||year<1980||year>nowYear+1)return{ok:false,msg:"Model year sahi likhein."};
- let base; if(cc<=800)base=1800;else if(cc<=1000)base=2500;else if(cc<=1300)base=4500;else if(cc<=1600)base=7000;else if(cc<=2000)base=12000;else if(cc<=3000)base=25000;else base=45000;
- const mult={punjab:1,sindh:0.9,kpk:0.85,ict:1.1}[region]||1;
- const age=Math.max(0,nowYear-year);
- const discount=age>=10?0.5:age>=5?0.25:0;
- const annual=Math.round(base*mult*(1-discount));
- return{ok:true,cc,year,age,base,annual,discount,total:annual*years,years};
+function normalizePlate(v){ return (v||"").toUpperCase().replace(/\s+/g,"").replace(/([A-Z]+)(\d)/,"$1-$2"); }
+function validatePlate(plate, region){
+  const p = normalizePlate(plate), rule = PLATE_RULES[region];
+  if(!p) return {ok:false, plate:p, msg:"Please enter the registration number."};
+  if(!rule || !rule.re.test(p)) return {ok:false, plate:p, msg:"That format does not match. " + (rule ? rule.hint : "")};
+  return {ok:true, plate:p, msg:"Format looks correct — " + rule.label};
 }
-function reminderCalc(expiryStr,today){
- if(!expiryStr)return{ok:false,msg:"Expiry date select karein."};
- const exp=new Date(expiryStr+"T00:00:00");const now=today?new Date(today):new Date();now.setHours(0,0,0,0);
- const days=Math.round((exp-now)/86400000);
- const rem=new Date(exp);rem.setDate(rem.getDate()-7);
- return{ok:true,days,expired:days<0,reminderDate:rem.toISOString().slice(0,10),expiry:expiryStr};
+function fineTotal(ids, vtype){
+  let total = 0; const items = [];
+  ids.forEach(id => { const v = VIOLATIONS.find(x => x.id === id); if(!v) return;
+    const amount = v[vtype] || 0; items.push({name:v.name, amount}); total += amount; });
+  return {total, items};
 }
-let selected=new Set(),lastChallan=0,lastToken=0;
-const violBox=$("violations");
-VIOLATIONS.forEach(v=>{const b=document.createElement("button");b.type="button";b.className="viol";b.dataset.id=v.id;b.innerHTML="<b>"+v.ur+"</b><span>"+v.en+" · Car "+fmt(v.car)+"</span>";b.onclick=()=>{selected.has(v.id)?selected.delete(v.id):selected.add(v.id);b.classList.toggle("sel")};violBox.appendChild(b)});
-function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
-function saveRecord(type,detail,amount){
- const key="challan_history_v1";const arr=JSON.parse(localStorage.getItem(key)||"[]");
- arr.unshift({date:new Date().toLocaleDateString("en-GB"),type,detail,amount});
- localStorage.setItem(key,JSON.stringify(arr.slice(0,50)));renderHistory();toast("Record save ho gaya ✓");
+function vehicleTax(cc, year, region, years, nowYear){
+  cc = +cc; year = +year; years = +years || 1; nowYear = nowYear || new Date().getFullYear();
+  if(!cc || cc < 50 || cc > 10000) return {ok:false, msg:"Please enter a valid engine size (50–10,000 cc)."};
+  if(!year || year < 1980 || year > nowYear + 1) return {ok:false, msg:"Please enter a valid model year."};
+  let base;
+  if(cc <= 800) base = 1800; else if(cc <= 1000) base = 2500; else if(cc <= 1300) base = 4500;
+  else if(cc <= 1600) base = 7000; else if(cc <= 2000) base = 12000; else if(cc <= 3000) base = 25000;
+  else base = 45000;
+  const mult = {punjab:1, sindh:0.9, kpk:0.85, ict:1.1}[region] || 1;
+  const age = Math.max(0, nowYear - year);
+  const discount = age >= 10 ? 0.5 : age >= 5 ? 0.25 : 0;
+  const annual = Math.round(base * mult * (1 - discount));
+  return {ok:true, cc, year, age, base, annual, discount, total: annual * years, years};
+}
+function reminderCalc(expiryStr, today){
+  if(!expiryStr) return {ok:false, msg:"Please choose an expiry date."};
+  const exp = new Date(expiryStr + "T00:00:00");
+  const now = today ? new Date(today) : new Date(); now.setHours(0,0,0,0);
+  const days = Math.round((exp - now) / 86400000);
+  const rem = new Date(exp); rem.setDate(rem.getDate() - 7);
+  return {ok:true, days, expired: days < 0, reminderDate: rem.toISOString().slice(0,10), expiry: expiryStr};
+}
+const FAQS = [
+  ["Is this an official fine check?", "No. This tool estimates amounts so you know roughly what to expect. The actual fine must be checked by registration number on the official portal for your region — the links are listed above."],
+  ["Why can the real amount differ from the estimate?", "Fines vary by province, vehicle class and how late the payment is. Treat every figure here as an estimate and confirm before paying."],
+  ["Where is the annual vehicle tax paid?", "At the excise office, through a bank, or on your province's online excise portal. Check your provincial excise department for the current process."],
+  ["The plate format is being rejected. What should I do?", "Type the number exactly as it appears on the plate — for example ABC-123 or LEA-1234 — and make sure the correct region is selected."],
+  ["Where is my history stored?", "Only in your own browser (localStorage). No record leaves your device, and clearing the history removes it completely."]
+];
+
+/* ---------- Interface ---------- */
+if (typeof document !== "undefined") {
+const $ = id => document.getElementById(id);
+const HISTORY_KEY = "vehicle_fine_history_v2";
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let selected = new Set(), lastFine = 0, lastTax = 0;
+
+function toast(message){
+  const t = $("toast"); t.textContent = message; t.classList.add("show");
+  clearTimeout(t._timer); t._timer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+/* Count a money figure up to its value — calm, short, and skipped for reduced motion. */
+function countUp(el, target){
+  if(reducedMotion || target <= 0){ el.textContent = fmt(target); return; }
+  const start = performance.now(), duration = 550;
+  (function frame(now){
+    const p = Math.min(1, (now - start) / duration), eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = fmt(target * eased);
+    if(p < 1) requestAnimationFrame(frame);
+  })(start);
+}
+function showResult(boxId, emptyId, html){
+  const box = $(boxId); box.innerHTML = html;
+  box.classList.remove("show"); void box.offsetWidth; box.classList.add("show");
+  if(emptyId) $(emptyId).style.display = "none";
+  return box;
+}
+
+/* Violation picker */
+const violBox = $("violations");
+VIOLATIONS.forEach(v => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "viol"; b.dataset.id = v.id;
+  b.setAttribute("aria-pressed", "false");
+  b.innerHTML = "<span class='check' aria-hidden='true'>✓</span><b>" + v.name + "</b><span>" + v.detail + " · Car " + fmt(v.car) + "</span>";
+  b.onclick = () => {
+    const on = !selected.has(v.id);
+    on ? selected.add(v.id) : selected.delete(v.id);
+    b.classList.toggle("sel", on); b.setAttribute("aria-pressed", String(on));
+  };
+  violBox.appendChild(b);
+});
+
+/* Plate preview */
+function syncPlate(){
+  const p = normalizePlate($("plate").value);
+  const preview = $("platePreview");
+  preview.textContent = p || "ABC-123";
+  preview.classList.add("tick"); setTimeout(() => preview.classList.remove("tick"), 120);
+  $("plateRegion").textContent = PLATE_RULES[$("region").value].label;
+}
+$("plate").addEventListener("input", syncPlate);
+$("region").addEventListener("change", syncPlate);
+
+/* History */
+function readHistory(){ try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); } catch(e){ return []; } }
+function saveRecord(type, detail, amount){
+  const arr = readHistory();
+  arr.unshift({date:new Date().toLocaleDateString("en-GB"), type, detail, amount});
+  localStorage.setItem(HISTORY_KEY, JSON.stringify(arr.slice(0, 50)));
+  renderHistory(); toast("Record saved to your history.");
 }
 function renderHistory(){
- const arr=JSON.parse(localStorage.getItem("challan_history_v1")||"[]");
- $("histBody").innerHTML=arr.map((r,i)=>"<tr><td>"+r.date+"</td><td><b>"+r.type+"</b></td><td>"+r.detail+"</td><td><b>"+fmt(r.amount)+"</b></td><td><button class='small-btn' data-del='"+i+"'>✕</button></td></tr>").join("");
- $("histEmpty").style.display=arr.length?"none":"block";
- document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const a=JSON.parse(localStorage.getItem("challan_history_v1")||"[]");a.splice(+b.dataset.del,1);localStorage.setItem("challan_history_v1",JSON.stringify(a));renderHistory()});
+  const arr = readHistory();
+  $("histBody").innerHTML = arr.map((r,i) =>
+    "<tr><td>" + r.date + "</td><td><b>" + r.type + "</b></td><td>" + r.detail + "</td>" +
+    "<td class='amount'>" + fmt(r.amount) + "</td>" +
+    "<td><button class='del-btn' data-del='" + i + "' aria-label='Remove record'>✕</button></td></tr>").join("");
+  $("histEmpty").style.display = arr.length ? "none" : "block";
+  document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
+    const a = readHistory(); a.splice(+b.dataset.del, 1);
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(a)); renderHistory(); toast("Record removed.");
+  });
 }
-$("plate").addEventListener("input",e=>{const p=normalizePlate(e.target.value);$("platePreview").textContent=p||"ABC-123";$("plateRegion").textContent=PLATE_RULES[$("region").value].label.toUpperCase()});
-$("region").addEventListener("change",()=>{$("plateRegion").textContent=PLATE_RULES[$("region").value].label.toUpperCase()});
-$("calcBtn").onclick=()=>{
- const v=validatePlate($("plate").value,$("region").value);
- $("plateErr").textContent=v.ok?"":v.msg;
- if(!selected.size){toast("Pehle challan type select karein");return}
- const r=challanTotal([...selected],$("vtype").value);lastChallan=r.total;
- const box=$("challanResult");box.className="result show";
- box.innerHTML="<span class='badge "+(v.ok?"ok":"bad")+"'>"+(v.ok?"✓ "+v.msg:"⚠ "+v.msg)+"</span>"+
-  "<div class='big'>"+fmt(r.total)+"</div><p class='note'>Total challan estimate — "+(v.plate||"number nahi diya")+"</p>"+
-  r.items.map(i=>"<div class='line'><span>"+i.name+"</span><b>"+(i.amount?fmt(i.amount):"Is vehicle par lagu nahi")+"</b></div>").join("")+
-  "<div class='line'><span><b>Total Payable (Challan + Token)</b></span><b>"+fmt(r.total+lastToken)+"</b></div>"+
-  "<div class='hist-actions'><button class='small-btn' id='saveChallan'>💾 Save Karein</button></div>";
- $("saveChallan").onclick=()=>saveRecord(v.plate||"Challan",r.items.map(i=>i.name).join(", "),r.total);
-};
-$("clearBtn").onclick=()=>{selected.clear();document.querySelectorAll(".viol").forEach(b=>b.classList.remove("sel"));$("plate").value="";$("platePreview").textContent="ABC-123";$("challanResult").className="result";lastChallan=0};
-$("tokenBtn").onclick=()=>{
- const r=tokenTax($("cc").value,$("modelYear").value,$("taxRegion").value,$("taxYears").value);
- const box=$("tokenResult");box.className="result show";
- if(!r.ok){box.innerHTML="<span class='badge bad'>⚠ "+r.msg+"</span>";return}
- lastToken=r.total;
- box.innerHTML="<span class='badge ok'>✓ Estimate tayyar hai</span><div class='big'>"+fmt(r.total)+"</div>"+
- "<div class='line'><span>Engine / Model</span><b>"+r.cc+" cc · "+r.year+" ("+r.age+" saal purani)</b></div>"+
- "<div class='line'><span>Saalana Token Tax</span><b>"+fmt(r.annual)+"</b></div>"+
- "<div class='line'><span>Purani gaari discount</span><b>"+(r.discount?Math.round(r.discount*100)+"%":"Nahi")+"</b></div>"+
- "<div class='line'><span>Duration</span><b>"+r.years+" saal</b></div>"+
- "<div class='line'><span><b>Total Payable (Token + Challan)</b></span><b>"+fmt(r.total+lastChallan)+"</b></div>"+
- "<div class='hist-actions'><button class='small-btn' id='saveToken'>💾 Save Karein</button></div>";
- $("saveToken").onclick=()=>saveRecord("Token Tax",r.cc+"cc · "+r.year+" · "+r.years+" saal",r.total);
-};
-$("remBtn").onclick=()=>{
- const r=reminderCalc($("expiry").value);const box=$("remResult");box.className="result show";
- if(!r.ok){box.innerHTML="<span class='badge bad'>⚠ "+r.msg+"</span>";return}
- const type=$("remType").value;
- box.innerHTML="<span class='badge "+(r.expired?"bad":"ok")+"'>"+(r.expired?"⚠ Expiry guzar chuki hai":"✓ Abhi waqt hai")+"</span>"+
- "<div class='big'>"+Math.abs(r.days)+" din</div><p class='note'>"+type+" expiry "+r.expiry+" — "+(r.expired?Math.abs(r.days)+" din pehle khatam ho gayi.":"mein "+r.days+" din baaki hain.")+"</p>"+
- "<div class='line'><span>Reminder Date (7 din pehle)</span><b>"+r.reminderDate+"</b></div>"+
- "<div class='hist-actions'><button class='small-btn' id='saveRem'>💾 Save Karein</button></div>";
- $("saveRem").onclick=()=>saveRecord(type,"Expiry "+r.expiry+" · Reminder "+r.reminderDate,0);
-};
 function reportText(){
- const arr=JSON.parse(localStorage.getItem("challan_history_v1")||"[]");
- if(!arr.length)return"IkramiFy Challan Checker — abhi koi record save nahi hai.";
- return"IkramiFy Challan Checker Report\n"+arr.map(r=>r.date+" | "+r.type+" | "+r.detail+" | "+fmt(r.amount)).join("\n")+"\nTotal: "+fmt(arr.reduce((s,r)=>s+r.amount,0))+"\nNote: Estimate hai, official website se verify karein.";
+  const arr = readHistory();
+  if(!arr.length) return "Vehicle Fine Checker by IkramiFy — no records saved yet.";
+  return "Vehicle Fine Checker by IkramiFy — Report\n" +
+    arr.map(r => r.date + " | " + r.type + " | " + r.detail + " | " + fmt(r.amount)).join("\n") +
+    "\nTotal: " + fmt(arr.reduce((s,r) => s + r.amount, 0)) +
+    "\nNote: Estimates only. Please verify on the official portal before paying.";
 }
-$("copyReport").onclick=async()=>{try{await navigator.clipboard.writeText(reportText());toast("Report copy ho gayi ✓")}catch(e){toast("Copy nahi hua, download karein")}};
-$("dlReport").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([reportText()],{type:"text/plain"}));a.download="ikramify-challan-report.txt";a.click();toast("Report download ho gayi ✓")};
-$("clearHist").onclick=()=>{localStorage.removeItem("challan_history_v1");renderHistory();toast("History clear ho gayi")};
-const FAQS=[
- ["Kya yeh official challan check hai?","Nahi, yeh estimate tool hai. Asal challan official e-challan website par gaari number se check karein — links upar diye gaye hain."],
- ["Fine amount asal se mukhtalif kyun ho sakta hai?","Fine province, vehicle type aur late payment ke hisaab se badal sakta hai. Is liye har amount ko estimate samjhein aur payment se pehle verify karein."],
- ["Token tax kahan jama hota hai?","Token tax excise office, bank ya online excise portal se jama hota hai. Apne province ke excise department ki website check karein."],
- ["Plate format ghalat aa raha hai, kya karoon?","Number bilkul waisa likhein jaisa plate par hai, misal ABC-123 ya LEA-1234, aur sahi region select karein."],
- ["Meri history kahan save hoti hai?","Sirf aapke browser mein (localStorage). Koi data server par nahi jata."]
-];
-$("faqList").innerHTML=FAQS.map(f=>"<div class='faq reveal'><button>"+f[0]+"<span>＋</span></button><div class='ans'>"+f[1]+"</div></div>").join("");
-document.querySelectorAll(".faq button").forEach(b=>b.onclick=()=>b.parentElement.classList.toggle("open"));
-$("burger").onclick=()=>$("nav").classList.toggle("open");
-document.querySelectorAll("#nav a").forEach(a=>a.onclick=()=>$("nav").classList.remove("open"));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.12});
-document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+/* Step 1 — fine estimate */
+$("calcBtn").onclick = () => {
+  const v = validatePlate($("plate").value, $("region").value);
+  $("plateErr").textContent = v.ok ? "" : v.msg;
+  if(!selected.size){ toast("Please select at least one fine type."); return; }
+  const r = fineTotal([...selected], $("vtype").value); lastFine = r.total;
+  const box = showResult("fineResult", "fineEmpty",
+    "<span class='badge " + (v.ok ? "ok" : "bad") + "'>" + (v.ok ? "✓ " : "⚠ ") + v.msg + "</span>" +
+    "<div class='big' id='fineBig'>" + fmt(0) + "</div>" +
+    "<p class='note'>Estimated fine total" + (v.plate ? " for " + v.plate : "") + ".</p>" +
+    r.items.map(i => "<div class='line'><span>" + i.name + "</span><b>" + (i.amount ? fmt(i.amount) : "Not applicable to this vehicle") + "</b></div>").join("") +
+    "<div class='line total'><span>Total payable (fine + vehicle tax)</span><b>" + fmt(r.total + lastTax) + "</b></div>" +
+    "<div class='hist-actions'><button class='small-btn' id='saveFine' type='button'>Save Record</button></div>");
+  countUp(box.querySelector("#fineBig"), r.total);
+  box.querySelector("#saveFine").onclick = () =>
+    saveRecord(v.plate || "Traffic Fine", r.items.map(i => i.name).join(", "), r.total);
+};
+$("clearBtn").onclick = () => {
+  selected.clear();
+  document.querySelectorAll(".viol").forEach(b => { b.classList.remove("sel"); b.setAttribute("aria-pressed","false"); });
+  $("plate").value = ""; $("plateErr").textContent = "";
+  $("fineResult").className = "result"; $("fineEmpty").style.display = "block";
+  lastFine = 0; syncPlate(); toast("Cleared. Ready for a new check.");
+};
+
+/* Step 2 — vehicle tax */
+$("tokenBtn").onclick = () => {
+  const r = vehicleTax($("cc").value, $("modelYear").value, $("taxRegion").value, $("taxYears").value);
+  if(!r.ok){ showResult("tokenResult", "tokenEmpty", "<span class='badge bad'>⚠ " + r.msg + "</span>"); return; }
+  lastTax = r.total;
+  const box = showResult("tokenResult", "tokenEmpty",
+    "<span class='badge ok'>✓ Estimate ready</span>" +
+    "<div class='big' id='taxBig'>" + fmt(0) + "</div>" +
+    "<p class='note'>Estimated vehicle tax for " + r.years + (r.years === 1 ? " year" : " years") + ".</p>" +
+    "<div class='line'><span>Engine / model</span><b>" + r.cc + " cc · " + r.year + " (" + r.age + " years old)</b></div>" +
+    "<div class='line'><span>Annual vehicle tax</span><b>" + fmt(r.annual) + "</b></div>" +
+    "<div class='line'><span>Older-vehicle discount</span><b>" + (r.discount ? Math.round(r.discount * 100) + "% applied" : "None") + "</b></div>" +
+    "<div class='line'><span>Period</span><b>" + r.years + (r.years === 1 ? " year" : " years") + "</b></div>" +
+    "<div class='line total'><span>Total payable (tax + fine)</span><b>" + fmt(r.total + lastFine) + "</b></div>" +
+    "<div class='hist-actions'><button class='small-btn' id='saveTax' type='button'>Save Record</button></div>");
+  countUp(box.querySelector("#taxBig"), r.total);
+  box.querySelector("#saveTax").onclick = () =>
+    saveRecord("Vehicle Tax", r.cc + " cc · " + r.year + " · " + r.years + (r.years === 1 ? " year" : " years"), r.total);
+};
+
+/* Step 3 — expiry reminder */
+$("remBtn").onclick = () => {
+  const r = reminderCalc($("expiry").value);
+  if(!r.ok){ showResult("remResult", "remEmpty", "<span class='badge bad'>⚠ " + r.msg + "</span>"); return; }
+  const type = $("remType").value, days = Math.abs(r.days);
+  const box = showResult("remResult", "remEmpty",
+    "<span class='badge " + (r.expired ? "bad" : "ok") + "'>" + (r.expired ? "⚠ Already expired" : "✓ Still valid") + "</span>" +
+    "<div class='big'>" + days + " <small>" + (days === 1 ? "day" : "days") + (r.expired ? " overdue" : " remaining") + "</small></div>" +
+    "<p class='note'>" + type + " expires on " + r.expiry + (r.expired ? " — it ended " + days + (days === 1 ? " day" : " days") + " ago." : " — you have " + days + (days === 1 ? " day" : " days") + " left.") + "</p>" +
+    "<div class='line'><span>Set your reminder for</span><b>" + r.reminderDate + "</b></div>" +
+    "<div class='hist-actions'><button class='small-btn' id='saveRem' type='button'>Save Record</button></div>");
+  box.querySelector("#saveRem").onclick = () =>
+    saveRecord(type, "Expires " + r.expiry + " · Reminder " + r.reminderDate, 0);
+};
+
+/* Report actions */
+$("copyReport").onclick = async () => {
+  try { await navigator.clipboard.writeText(reportText()); toast("Report copied to clipboard."); }
+  catch(e){ toast("Copy was blocked by the browser — use Download instead."); }
+};
+$("dlReport").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([reportText()], {type:"text/plain"}));
+  a.download = "vehicle-fine-report.txt"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast("Report downloaded.");
+};
+$("clearHist").onclick = () => {
+  localStorage.removeItem(HISTORY_KEY); renderHistory(); toast("History cleared.");
+};
+
+/* FAQ */
+$("faqList").innerHTML = FAQS.map(f =>
+  "<div class='faq reveal'><button type='button' aria-expanded='false'>" + f[0] + "<span class='plus' aria-hidden='true'>+</span></button><div class='ans'>" + f[1] + "</div></div>").join("");
+document.querySelectorAll(".faq button").forEach(b => b.onclick = () => {
+  const item = b.parentElement, open = item.classList.toggle("open");
+  b.setAttribute("aria-expanded", String(open));
+});
+
+/* Navigation: mobile menu, header shadow, scrollspy */
+const nav = $("nav"), burger = $("burger");
+burger.onclick = () => {
+  const open = nav.classList.toggle("open");
+  burger.setAttribute("aria-expanded", String(open));
+};
+document.querySelectorAll("#nav a").forEach(a => a.onclick = () => {
+  nav.classList.remove("open"); burger.setAttribute("aria-expanded", "false");
+});
+window.addEventListener("scroll", () =>
+  $("siteHeader").classList.toggle("scrolled", window.scrollY > 8), {passive:true});
+const spy = new IntersectionObserver(entries => entries.forEach(e => {
+  if(!e.isIntersecting) return;
+  document.querySelectorAll("#nav a").forEach(a =>
+    a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+}), {rootMargin:"-40% 0px -55% 0px"});
+["home","check","tax","reminder","history","official","faq"].forEach(id => { const el = $(id); if(el) spy.observe(el); });
+
+/* Reveal on scroll */
+const io = new IntersectionObserver(entries => entries.forEach(e => {
+  if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+}), {threshold:.1});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+syncPlate();
 renderHistory();
+}
+if (typeof module !== "undefined") module.exports = {fmt, VIOLATIONS, PLATE_RULES, normalizePlate, validatePlate, fineTotal, vehicleTax, reminderCalc, FAQS};
 </script>
 </body>
 </html>
