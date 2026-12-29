@@ -18,7 +18,7 @@
   --warn-bg:#FFF8E6; --warn-line:#F3D98B; --warn-ink:#6B4E00; --radius:8px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:104px}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--white);color:var(--body);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
 a{color:var(--sky);text-decoration:none}
 a:hover{text-decoration:underline}
@@ -26,15 +26,11 @@ button{font:inherit}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 
-/* Top bar + header */
-.topbar{background:var(--navy);color:#D7E6F2;font-size:13px}
-.topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:7px;padding-bottom:7px;flex-wrap:wrap}
-.topbar b{color:#fff;font-weight:600}
-header{position:sticky;top:0;z-index:50;background:var(--white);border-bottom:3px solid var(--sky)}
-.nav{max-width:1140px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:12px 20px}
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.nav{max-width:1140px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:10px 20px;position:relative}
 .brand{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--navy);line-height:1.25;font-size:18px}
 .brand:hover{text-decoration:none}
-.brand img{width:42px;height:42px;border-radius:8px}
+.brand img{width:44px;height:44px;border-radius:10px;display:block;flex:none;object-fit:cover}
 .brand small{display:block;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
 nav a{padding:8px 12px;border-radius:6px;font-size:14px;font-weight:600;color:var(--navy)}
@@ -205,16 +201,25 @@ footer a{color:#9CD3F5}
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none}
 }
+
+/* Simple header contact + scroll helpers */
+.contact-btn{margin-left:6px;background:#111827;color:#fff!important;padding:9px 16px!important;border-radius:999px}
+.contact-btn:hover{background:var(--sky)!important}
+.scroll-progress{position:fixed;right:10px;top:96px;width:4px;height:calc(100vh - 190px);background:#E5EEF5;border-radius:999px;z-index:60;overflow:hidden}
+.scroll-progress span{display:block;width:100%;height:0;background:var(--sky);border-radius:999px}
+.scroll-down{position:fixed;right:22px;bottom:92px;z-index:60;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);font-size:20px;cursor:pointer;box-shadow:0 6px 18px rgba(15,42,68,.12)}
+.back-top{position:fixed;right:22px;bottom:24px;z-index:60;width:42px;height:42px;border-radius:50%;border:0;background:#111827;color:#fff;font-size:19px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s ease}
+.back-top.show{opacity:1;pointer-events:auto}
+@media(max-width:880px){.scroll-progress{display:none}.scroll-down{right:16px;bottom:84px}.back-top{right:16px}nav .contact-btn{margin:6px 4px;text-align:center}}
 </style>
 </head>
 <body>
-<div class="topbar"><div class="wrap"><span><b>Vehicle services</b> · Pakistan</span><span>Estimates only — confirm on the official portal before paying</span></div></div>
 <header id="siteHeader">
   <div class="nav">
     <a class="brand" href="#home"><img src="logo.svg" alt="Vehicle Fine Checker logo"><span>Vehicle Fine Checker<small>by IkramiFy</small></span></a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
     <nav id="nav" aria-label="Main">
-      <a href="#vehicle">Vehicle Search</a><a href="#check">Fine Check</a><a href="#tax">Vehicle Tax</a><a href="#reminder">Reminders</a><a href="#history">History</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+      <a href="#vehicle">Vehicle Search</a><a href="#check">Fine Check</a><a href="#tax">Vehicle Tax</a><a href="#reminder">Reminders</a><a href="#history">History</a><a href="#faq">FAQ</a><a href="#contact" class="contact-btn">Contact</a>
     </nav>
   </div>
 </header>
@@ -393,10 +398,13 @@ footer a{color:#9CD3F5}
   <div><b>Vehicle Fine Checker by IkramiFy</b><br>Vehicle search guidance, traffic fine estimates, annual vehicle tax and expiry reminders.</div>
   <div>Built by <b>Ikramullah Soomro</b> — DevOps Engineer @ IkramiFy<br>
   Email: <a href="mailto:ikramifystudio@gmail.com">ikramifystudio@gmail.com</a> · WhatsApp: <a href="https://wa.me/923010226151" target="_blank" rel="noopener">+92 301 0226151</a><br>
-  <a href="https://github.com/Ikramify" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/ikramullah-soomro/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://linktr.ee/ikramportfolio" target="_blank" rel="noopener">Portfolio</a> · <a href="#contact">Contact</a></div>
+  <a href="https://github.com/Ikramify" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/ikramullah-soomro/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://linktr.ee/ikramportfolio" target="_blank" rel="noopener">Portfolio</a> · <a href="#contact" >Contact</a></div>
 </div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+<button class="scroll-down" id="scrollDown" aria-label="Scroll down" title="Scroll down">↓</button>
+<button class="back-top" id="backTop" aria-label="Back to top" title="Back to top">↑</button>
 <script>
 "use strict";
 /* ---------- Pure logic (also exercised by the test suite) ---------- */
@@ -794,6 +802,21 @@ syncPlate("", null);
 renderHistory();
 }
 if (typeof module !== "undefined") module.exports = {fmt, VIOLATIONS, PROVINCES, PLATE_RULES, normalizePlate, validatePlate, detectProvince, fineTotal, vehicleTax, reminderCalc, FAQS};
+
+/* Scroll helpers */
+(function(){
+  const bar=document.getElementById('scrollBar'), topBtn=document.getElementById('backTop'), downBtn=document.getElementById('scrollDown');
+  function onScroll(){
+    const h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    const pct=max>0?(h.scrollTop/max)*100:0;
+    if(bar) bar.style.height=pct+'%';
+    if(topBtn) topBtn.classList.toggle('show',h.scrollTop>500);
+    if(downBtn) downBtn.style.display=(max-h.scrollTop<240)?'none':'block';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  if(topBtn) topBtn.onclick=()=>window.scrollTo({top:0,behavior:reducedMotion?'auto':'smooth'});
+  if(downBtn) downBtn.onclick=()=>window.scrollBy({top:window.innerHeight*0.85,behavior:reducedMotion?'auto':'smooth'});
+})();
 </script>
 </body>
 </html>
