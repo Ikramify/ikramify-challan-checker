@@ -3,185 +3,184 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vehicle Fine Checker by IkramiFy — Fines, Vehicle Tax &amp; Expiry Reminders</title>
-<meta name="description" content="Check a vehicle registration format, estimate traffic fines, calculate annual vehicle tax and track document expiry dates. Clear estimates in Pakistani Rupees (Rs.), with official verification links.">
+<title>Vehicle Fine Checker by IkramiFy — Vehicle Search, Fines &amp; Tax</title>
+<meta name="description" content="Search a vehicle registration by province, estimate traffic fines, calculate annual vehicle tax and track document expiry dates. Official verification links for Islamabad, Sindh, Punjab, Khyber Pakhtunkhwa and Balochistan.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --sky:#38BDF8; --sky-dark:#0284C7; --sky-pale:#E0F2FE; --sky-wash:#F0F9FF;
-  --ink:#0B0F14; --body:#1F2937; --muted:#5B6B7A; --line:#D7E6F0; --line-strong:#B9D9EC;
-  --white:#FFFFFF; --ok-bg:#DCFCE7; --ok:#166534; --bad-bg:#FEE2E2; --bad:#B91C1C;
-  --warn-bg:#FFFBEB; --warn-line:#FDE68A; --warn-ink:#78350F;
-  --radius:18px; --shadow:0 10px 30px rgba(11,15,20,.07);
+  --navy:#0F2A44; --navy-2:#163A5C; --sky:#0284C7; --sky-light:#E0F2FE; --sky-wash:#F2F7FB;
+  --ink:#111827; --body:#374151; --muted:#6B7280; --line:#D8E1E9; --line-strong:#B9C9D6;
+  --white:#FFFFFF; --ok-bg:#E7F6EC; --ok:#166534; --bad-bg:#FDECEC; --bad:#B91C1C;
+  --warn-bg:#FFF8E6; --warn-line:#F3D98B; --warn-ink:#6B4E00; --radius:8px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:92px}
-body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--sky-wash);color:var(--body);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
+html{scroll-behavior:smooth;scroll-padding-top:104px}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--white);color:var(--body);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:var(--sky);text-decoration:none}
+a:hover{text-decoration:underline}
 button{font:inherit}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:6px}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 
-/* Header */
-header{position:sticky;top:0;z-index:50;background:var(--white);border-bottom:1px solid var(--line);transition:box-shadow .25s ease}
-header.scrolled{box-shadow:0 6px 24px rgba(11,15,20,.08)}
-.nav{max-width:1160px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:12px 20px}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--ink);line-height:1.25}
-.brand img{width:44px;height:44px;border-radius:12px;transition:transform .3s ease}
-.brand:hover img{transform:rotate(-5deg)}
-.brand small{display:block;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:.09em;text-transform:uppercase}
+/* Top bar + header */
+.topbar{background:var(--navy);color:#D7E6F2;font-size:13px}
+.topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:7px;padding-bottom:7px;flex-wrap:wrap}
+.topbar b{color:#fff;font-weight:600}
+header{position:sticky;top:0;z-index:50;background:var(--white);border-bottom:3px solid var(--sky)}
+.nav{max-width:1140px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:12px 20px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--navy);line-height:1.25;font-size:18px}
+.brand:hover{text-decoration:none}
+.brand img{width:42px;height:42px;border-radius:8px}
+.brand small{display:block;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
-nav a{padding:8px 13px;border-radius:999px;font-size:14px;font-weight:600;color:#334155;transition:background .2s ease,color .2s ease}
-nav a:hover{background:var(--sky-pale);color:var(--ink)}
-nav a.active{background:var(--ink);color:var(--white)}
-.burger{display:none;margin-left:auto;background:var(--ink);color:var(--white);border:0;border-radius:10px;padding:9px 14px;font-size:18px;line-height:1;cursor:pointer}
-
-.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+nav a{padding:8px 12px;border-radius:6px;font-size:14px;font-weight:600;color:var(--navy)}
+nav a:hover{background:var(--sky-wash);text-decoration:none}
+nav a.active{background:var(--navy);color:#fff}
+.burger{display:none;margin-left:auto;background:var(--navy);color:#fff;border:0;border-radius:6px;padding:8px 14px;font-size:18px;line-height:1;cursor:pointer}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
 
 /* Hero */
-.hero{padding:68px 0 44px;display:grid;grid-template-columns:1.12fr .88fr;gap:40px;align-items:center}
-.eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:12px;font-weight:800;color:var(--sky-dark)}
-h1,h2{font-family:Fraunces,Georgia,serif;color:var(--ink);line-height:1.1;letter-spacing:-.015em;font-weight:700}
-h1{font-size:clamp(40px,5.6vw,64px);margin:14px 0 16px}
-h1 em{color:var(--sky-dark);font-style:italic}
-.lead{color:var(--muted);font-size:18px;max-width:600px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.btn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ink);cursor:pointer;border-radius:999px;padding:13px 24px;font-weight:700;font-size:15px;background:var(--ink);color:var(--white);transition:transform .18s ease,background .18s ease,border-color .18s ease}
-.btn:hover{transform:translateY(-2px)}
-.btn:active{transform:translateY(0) scale(.98)}
-.btn.sky{background:var(--sky);border-color:var(--sky);color:var(--ink)}
-.btn.sky:hover{background:#22A8E8;border-color:#22A8E8}
-.btn.ghost{background:var(--white);color:var(--ink);border-color:var(--line-strong)}
-.btn.ghost:hover{border-color:var(--ink)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px;list-style:none}
-.chip{background:var(--white);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;color:#334155}
-.trust{margin-top:18px;font-size:13.5px;color:var(--muted)}
-.trust b{color:var(--ink)}
+.hero-band{background:var(--sky-wash);border-bottom:1px solid var(--line)}
+.hero{padding:52px 0 46px;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.eyebrow{letter-spacing:.13em;text-transform:uppercase;font-size:12px;font-weight:800;color:var(--sky)}
+h1,h2,h3{color:var(--navy);line-height:1.18;font-weight:800}
+h1{font-size:clamp(34px,4.6vw,50px);margin:12px 0 14px;letter-spacing:-.02em}
+.lead{color:var(--body);font-size:17px;max-width:580px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--navy);cursor:pointer;border-radius:6px;padding:12px 22px;font-weight:700;font-size:15px;background:var(--navy);color:#fff;transition:background .18s ease}
+.btn:hover{background:var(--navy-2);text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn.sky{background:var(--sky);border-color:var(--sky)}
+.btn.sky:hover{background:#0369A1}
+.btn.ghost{background:#fff;color:var(--navy);border-color:var(--line-strong)}
+.btn.ghost:hover{border-color:var(--navy);background:var(--sky-wash)}
 
-.plate-card{background:var(--ink);color:var(--white);border-radius:24px;padding:28px;box-shadow:var(--shadow);transition:transform .35s ease}
-.plate-card:hover{transform:translateY(-4px)}
-.plate-card .card-label{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#CBD5E1}
-.plate{background:var(--white);color:var(--ink);border:4px solid var(--sky);border-radius:14px;text-align:center;padding:18px 10px 14px;margin:16px 0 20px}
-.plate span{display:block;color:var(--muted);font-weight:700;letter-spacing:.22em;font-size:11px;text-transform:uppercase}
-.plate b{display:block;font-size:clamp(34px,5vw,50px);letter-spacing:.1em;line-height:1.2;font-variant-numeric:tabular-nums;transition:opacity .15s ease}
-.plate b.tick{opacity:.25}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
-.stats div{background:#16202B;border-radius:12px;padding:14px 4px}
-.stats b{font-size:22px;color:var(--sky);font-variant-numeric:tabular-nums}
-.stats span{display:block;font-size:11.5px;color:#CBD5E1;margin-top:2px}
-.plate-note{margin-top:16px;font-size:13px;color:#94A3B8}
+/* Registration plate — clean, nothing below it */
+.plate-wrap{justify-self:end;width:100%;max-width:430px}
+.plate{background:#fff;border:3px solid var(--navy);border-radius:10px;text-align:center;padding:26px 16px 22px}
+.plate span{display:block;color:var(--muted);font-weight:700;letter-spacing:.24em;font-size:12px;text-transform:uppercase}
+.plate b{display:block;color:var(--ink);font-size:clamp(38px,5vw,56px);font-weight:800;letter-spacing:.08em;line-height:1.25;font-variant-numeric:tabular-nums}
+.plate small{display:block;color:var(--sky);font-weight:700;letter-spacing:.18em;font-size:11px;text-transform:uppercase;margin-top:2px}
 
 /* Sections */
-section{padding:48px 0}
-.sec-head{max-width:720px;margin-bottom:26px}
-h2{font-size:clamp(30px,4vw,42px);margin:10px 0 10px}
+section{padding:46px 0;border-bottom:1px solid var(--line)}
+.sec-head{max-width:760px;margin-bottom:24px}
+h2{font-size:clamp(26px,3.4vw,34px);margin:8px 0 8px;letter-spacing:-.015em}
 .sec-head p{color:var(--muted)}
-.step-tag{display:inline-block;background:var(--ink);color:var(--white);border-radius:999px;padding:3px 12px;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-right:8px;vertical-align:2px}
+.step-tag{display:inline-block;background:var(--navy);color:#fff;border-radius:4px;padding:2px 10px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-right:8px;vertical-align:2px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
-.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
-.card h3{font-size:19px;color:var(--ink);margin-bottom:6px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.card h3{font-size:18px;margin-bottom:6px}
 .card p.sub{color:var(--muted);font-size:14px;margin-bottom:8px}
-label{display:block;font-weight:700;font-size:14px;color:var(--ink);margin:16px 0 6px}
+label{display:block;font-weight:700;font-size:14px;color:var(--navy);margin:16px 0 6px}
 label small{color:var(--muted);font-weight:500}
-input,select{width:100%;padding:13px 15px;border:1.5px solid #CBD5E1;border-radius:12px;font:inherit;background:var(--white);color:var(--ink);transition:border-color .2s ease,box-shadow .2s ease}
-input::placeholder{color:#94A3B8}
-input:focus,select:focus{outline:0;border-color:var(--sky-dark);box-shadow:0 0 0 4px var(--sky-pale)}
+input,select{width:100%;padding:12px 14px;border:1.5px solid #B6C3CF;border-radius:6px;font:inherit;background:#fff;color:var(--ink);transition:border-color .18s ease,box-shadow .18s ease}
+input::placeholder{color:#9CA3AF}
+input:focus,select:focus{outline:0;border-color:var(--sky);box-shadow:0 0 0 3px var(--sky-light)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .err{color:var(--bad);font-size:13px;font-weight:600;margin-top:6px;min-height:18px}
-.hint{font-size:13px;color:var(--muted);margin-top:6px}
 .form-actions{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+
+/* Province selector */
+.prov-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.prov-tab{border:1.5px solid var(--line-strong);background:#fff;color:var(--navy);border-radius:999px;padding:8px 16px;font-weight:700;font-size:13.5px;cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease}
+.prov-tab:hover{border-color:var(--navy)}
+.prov-tab.sel{background:var(--navy);border-color:var(--navy);color:#fff}
+
+/* Detail table */
+.detail-table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:6px}
+.detail-table th,.detail-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.detail-table th{width:38%;color:var(--muted);font-weight:600;background:var(--sky-wash)}
+.detail-table td{color:var(--ink);font-weight:600}
+.steps{margin:14px 0 4px 20px;font-size:14.5px}
+.steps li{margin-bottom:6px}
+.steps b{color:var(--navy)}
+
+/* Directory table */
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius)}
+table.dir{width:100%;border-collapse:collapse;font-size:14px;min-width:820px;background:#fff}
+table.dir th{background:var(--navy);color:#fff;text-align:left;padding:12px 14px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+table.dir td{padding:14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--body)}
+table.dir tr:last-child td{border-bottom:0}
+table.dir tbody tr:nth-child(even){background:var(--sky-wash)}
+table.dir td b{color:var(--navy)}
+table.dir .fmt{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink);white-space:nowrap}
+table.dir ol{margin-left:16px}
+table.dir ol li{margin-bottom:3px}
 
 /* Violation picker */
 .violations{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
-.viol{border:1.5px solid #E2E8F0;border-radius:14px;padding:13px 14px;cursor:pointer;background:var(--white);text-align:left;transition:border-color .18s ease,background .18s ease,transform .18s ease}
-.viol:hover{border-color:var(--sky);transform:translateY(-2px)}
-.viol:active{transform:scale(.98)}
-.viol.sel{border-color:var(--ink);background:var(--ink);color:var(--white)}
-.viol b{display:block;font-size:14px;line-height:1.35}
+.viol{border:1.5px solid var(--line);border-radius:6px;padding:12px 14px;cursor:pointer;background:#fff;text-align:left;transition:border-color .15s ease,background .15s ease}
+.viol:hover{border-color:var(--sky)}
+.viol.sel{border-color:var(--navy);background:var(--navy);color:#fff}
+.viol b{display:block;font-size:14px;line-height:1.35;color:inherit}
 .viol span{font-size:12.5px;color:var(--muted)}
 .viol.sel span{color:#CBD5E1}
-.viol .check{float:right;font-weight:800;color:var(--sky);opacity:0;transition:opacity .15s ease}
+.viol .check{float:right;font-weight:800;color:#7DD3FC;opacity:0}
 .viol.sel .check{opacity:1}
 
 /* Results */
-.result{margin-top:20px;background:var(--sky-wash);border:1px solid var(--line);border-radius:16px;padding:20px;display:none}
-.result.show{display:block;animation:rise .35s ease both}
-@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.result .big{font-size:36px;font-weight:800;color:var(--ink);line-height:1.2;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.result{margin-top:18px;background:var(--sky-wash);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:none}
+.result.show{display:block;animation:rise .3s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.result .big{font-size:34px;font-weight:800;color:var(--navy);line-height:1.2;margin:8px 0 2px;font-variant-numeric:tabular-nums}
 .result .big small{font-size:15px;font-weight:600;color:var(--muted)}
-.line{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px dashed var(--line-strong);font-size:14px}
-.line:last-of-type{border-bottom:0}
-.line.total{font-weight:800;color:var(--ink);border-top:2px solid var(--ink);border-bottom:0;margin-top:4px;padding-top:12px}
-.badge{display:inline-block;padding:3px 12px;border-radius:999px;font-size:12px;font-weight:800;background:var(--sky-pale);color:#075985}
+.line{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.line.total{font-weight:800;color:var(--navy);border-top:2px solid var(--navy);border-bottom:0;margin-top:4px;padding-top:12px}
+.badge{display:inline-block;padding:3px 12px;border-radius:999px;font-size:12px;font-weight:800;background:var(--sky-light);color:#075985}
 .badge.bad{background:var(--bad-bg);color:var(--bad)}
 .badge.ok{background:var(--ok-bg);color:var(--ok)}
 .note{font-size:13.5px;color:var(--muted);margin-top:10px}
-.empty-state{border:1.5px dashed var(--line-strong);border-radius:16px;padding:26px 20px;text-align:center;color:var(--muted);font-size:14px;margin-top:20px;background:var(--white)}
-.empty-state b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
-.disclaimer{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:16px;padding:18px 20px;font-size:14px;color:var(--warn-ink);margin-top:18px}
-.disclaimer b{color:#92400E}
+.empty-state{border:1.5px dashed var(--line-strong);border-radius:var(--radius);padding:24px 20px;text-align:center;color:var(--muted);font-size:14px;margin-top:18px;background:#fff}
+.empty-state b{display:block;color:var(--navy);font-size:15px;margin-bottom:4px}
+.disclaimer{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--radius);padding:16px 18px;font-size:14px;color:var(--warn-ink);margin-top:18px}
+.disclaimer b{color:#8A6100}
 
 /* History */
-.table-scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
-th,td{padding:12px 10px;border-bottom:1px solid #E2E8F0;text-align:left;vertical-align:top}
-th{color:var(--muted);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase}
-tbody tr{transition:background .15s ease}
-tbody tr:hover{background:var(--sky-wash)}
-td.amount{font-weight:800;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
-.hist-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-.small-btn{border:1.5px solid var(--line-strong);background:var(--white);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;font-size:13px;transition:background .18s ease,border-color .18s ease,transform .18s ease}
-.small-btn:hover{background:var(--sky-pale);border-color:var(--sky)}
-.small-btn:active{transform:scale(.97)}
-.del-btn{border:0;background:none;color:var(--muted);cursor:pointer;font-size:15px;padding:2px 8px;border-radius:8px}
+table.hist{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+table.hist th,table.hist td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.hist th{color:var(--muted);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase}
+table.hist tbody tr:hover{background:var(--sky-wash)}
+td.amount{font-weight:800;color:var(--navy);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hist-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.small-btn{border:1.5px solid var(--line-strong);background:#fff;color:var(--navy);border-radius:6px;padding:8px 16px;font-weight:700;cursor:pointer;font-size:13px;transition:background .15s ease,border-color .15s ease}
+.small-btn:hover{background:var(--sky-wash);border-color:var(--sky)}
+.del-btn{border:0;background:none;color:var(--muted);cursor:pointer;font-size:15px;padding:2px 8px;border-radius:6px}
 .del-btn:hover{color:var(--bad);background:var(--bad-bg)}
 
-/* Official links */
-.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.link-card{background:var(--ink);color:var(--white);border-radius:var(--radius);padding:24px;display:block;transition:transform .25s ease,background .25s ease}
-.link-card:hover{transform:translateY(-4px);background:#131C26}
-.link-card span{color:var(--sky);font-weight:800;font-size:12px;letter-spacing:.11em;text-transform:uppercase}
-.link-card h3{margin:8px 0 6px;font-size:18px}
-.link-card p{color:#CBD5E1;font-size:14px}
-.link-card .go{margin-top:14px;font-size:13.5px;font-weight:700;color:var(--sky)}
-
 /* FAQ */
-.faq{border:1px solid var(--line);border-radius:16px;margin-bottom:10px;background:var(--white);overflow:hidden}
-.faq button{width:100%;text-align:left;background:none;border:0;padding:18px 20px;font-weight:700;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px}
-.faq button .plus{font-size:20px;font-weight:600;color:var(--sky-dark);transition:transform .3s ease;flex:none}
+.faq{border:1px solid var(--line);border-radius:var(--radius);margin-bottom:10px;background:#fff;overflow:hidden}
+.faq button{width:100%;text-align:left;background:none;border:0;padding:16px 18px;font-weight:700;color:var(--navy);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.faq button .plus{font-size:20px;font-weight:600;color:var(--sky);transition:transform .25s ease;flex:none}
 .faq.open button .plus{transform:rotate(45deg)}
-.faq .ans{max-height:0;overflow:hidden;transition:max-height .35s ease;color:var(--muted);padding:0 20px;font-size:14.5px}
-.faq.open .ans{max-height:260px;padding-bottom:18px}
+.faq .ans{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--muted);padding:0 18px;font-size:14.5px}
+.faq.open .ans{max-height:280px;padding-bottom:16px}
 
-/* Footer / toast */
-footer{background:var(--ink);color:#CBD5E1;padding:44px 0;margin-top:36px;font-size:14.5px}
+footer{background:var(--navy);color:#C7D8E6;padding:38px 0;font-size:14.5px}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
-footer b{color:var(--white)}
-footer a{text-decoration:underline;text-underline-offset:3px}
-footer a:hover{color:var(--sky)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:var(--ink);color:var(--white);padding:13px 24px;border-radius:999px;font-weight:700;font-size:14.5px;z-index:99;transition:transform .35s cubic-bezier(.2,.9,.3,1.2);box-shadow:0 14px 34px rgba(11,15,20,.25);max-width:calc(100vw - 32px);text-align:center}
+footer b{color:#fff}
+footer a{color:#9CD3F5}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:var(--navy);color:#fff;padding:12px 22px;border-radius:6px;font-weight:700;font-size:14.5px;z-index:99;transition:transform .3s ease;box-shadow:0 10px 28px rgba(15,42,68,.28);max-width:calc(100vw - 32px);text-align:center}
 .toast.show{transform:translate(-50%,0)}
-
-/* Reveal on scroll */
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease}
 .reveal.in{opacity:1;transform:none}
-.reveal.d1{transition-delay:.06s}.reveal.d2{transition-delay:.12s}.reveal.d3{transition-delay:.18s}
 
 @media(max-width:880px){
   .hero,.grid{grid-template-columns:1fr}
-  .hero{padding-top:44px}
-  nav{display:none;position:absolute;top:68px;right:16px;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:10px;flex-direction:column;box-shadow:var(--shadow);min-width:210px}
+  .hero{padding:38px 0}
+  .plate-wrap{justify-self:start}
+  nav{display:none;position:absolute;top:70px;right:16px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px;flex-direction:column;box-shadow:0 14px 34px rgba(15,42,68,.14);min-width:210px}
   nav.open{display:flex}
   .burger{display:block}
   .row{grid-template-columns:1fr}
   section{padding:36px 0}
-  .card{padding:22px}
+  .card{padding:20px}
 }
-@media(max-width:520px){.violations{grid-template-columns:1fr}.stats b{font-size:19px}}
+@media(max-width:520px){.violations{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
@@ -190,49 +189,76 @@ footer a:hover{color:var(--sky)}
 </style>
 </head>
 <body>
+<div class="topbar"><div class="wrap"><span><b>Vehicle services</b> · Pakistan</span><span>Estimates only — confirm on the official portal before paying</span></div></div>
 <header id="siteHeader">
   <div class="nav">
     <a class="brand" href="#home"><img src="logo.svg" alt="Vehicle Fine Checker logo"><span>Vehicle Fine Checker<small>by IkramiFy</small></span></a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
     <nav id="nav" aria-label="Main">
-      <a href="#home">Home</a><a href="#check">Fine Check</a><a href="#tax">Vehicle Tax</a><a href="#reminder">Reminders</a><a href="#history">History</a><a href="#official">Official Links</a><a href="#faq">FAQ</a>
+      <a href="#vehicle">Vehicle Search</a><a href="#check">Fine Check</a><a href="#tax">Vehicle Tax</a><a href="#reminder">Reminders</a><a href="#history">History</a><a href="#faq">FAQ</a>
     </nav>
   </div>
 </header>
 
-<main class="wrap">
+<div class="hero-band"><main class="wrap">
   <div class="hero" id="home">
     <div class="reveal">
-      <div class="eyebrow">Traffic Fines · Vehicle Tax · Expiry Dates</div>
-      <h1>Know what your vehicle owes, <em>before you pay.</em></h1>
-      <p class="lead">Enter a registration number, estimate common traffic fines, calculate the annual vehicle tax and keep track of document expiry dates — all in one place, with amounts shown clearly in Pakistani Rupees (Rs.).</p>
-      <div class="cta"><a class="btn sky" href="#check">Estimate a Fine →</a><a class="btn ghost" href="#tax">Vehicle Tax Calculator</a></div>
-      <ul class="chips"><li class="chip">Sindh</li><li class="chip">Punjab</li><li class="chip">Khyber Pakhtunkhwa</li><li class="chip">Islamabad (ICT)</li><li class="chip">Official verification links</li></ul>
-      <p class="trust">Built for drivers in <b>Pakistan</b>, presented to an international standard. Every figure is an estimate — always confirm on the official portal before paying.</p>
+      <div class="eyebrow">Registration Search · Traffic Fines · Vehicle Tax</div>
+      <h1>Check your vehicle, before you pay.</h1>
+      <p class="lead">Search a registration number by province, estimate common traffic fines, calculate the annual vehicle tax and track document expiry dates. Amounts are shown in Pakistani Rupees (Rs.).</p>
+      <div class="cta"><a class="btn sky" href="#vehicle">Search a Vehicle</a><a class="btn ghost" href="#check">Estimate a Fine</a></div>
     </div>
-    <div class="plate-card reveal d1" aria-label="Registration plate preview">
-      <div class="card-label">Registration Plate Preview</div>
-      <div class="plate"><span id="plateRegion">Pakistan</span><b id="platePreview">ABC-123</b></div>
-      <div class="stats">
-        <div><b>8</b><span>Fine types</span></div>
-        <div><b>4</b><span>Regions</span></div>
-        <div><b>Rs.</b><span>Clear totals</span></div>
-      </div>
-      <p class="plate-note">Type your registration number below and this plate updates as you go.</p>
+    <div class="plate-wrap reveal" aria-label="Registration plate preview">
+      <div class="plate"><span id="plateRegion">Pakistan</span><b id="platePreview">ABC-123</b><small>Registration Plate</small></div>
     </div>
   </div>
+</main></div>
+
+<main class="wrap">
+  <section id="vehicle">
+    <div class="sec-head reveal"><div class="eyebrow">Vehicle Details</div><h2>Search by registration number</h2><p>Vehicle records are held separately by each province. Enter the plate number, choose the province — or let the format detect it — and we will show the correct authority, the plate format and the official verification route.</p></div>
+
+    <div class="grid">
+      <div class="card reveal">
+        <h3>Vehicle search</h3><p class="sub">Type the number exactly as it appears on the plate.</p>
+        <label>Province</label>
+        <div class="prov-tabs" id="provTabs" role="group" aria-label="Choose province"></div>
+        <label for="searchPlate">Registration number</label>
+        <input id="searchPlate" placeholder="e.g. LEA-1234" maxlength="14" autocomplete="off" spellcheck="false">
+        <div class="err" id="searchErr" role="alert"></div>
+        <label for="searchType">Vehicle type</label>
+        <select id="searchType"><option value="car">Car</option><option value="bike">Motorcycle</option><option value="commercial">Commercial vehicle</option></select>
+        <div class="form-actions">
+          <button class="btn sky" id="searchBtn" type="button">Search Vehicle</button>
+          <button class="btn ghost" id="searchClear" type="button">Clear</button>
+        </div>
+        <p class="note">This search reads the plate format and points you to the official record. It does not access government databases, and no number you type leaves your browser.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Vehicle details</h3><p class="sub">Your search result will appear here.</p>
+        <div class="empty-state" id="vehicleEmpty"><b>No search yet</b>Enter a registration number and press “Search Vehicle”.</div>
+        <div id="vehicleResult" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="sec-head reveal" style="margin-top:40px"><div class="eyebrow">Province Directory</div><h2>Official verification, province by province</h2><p>Each province keeps its own register. Use the authority and steps for the province where the vehicle is registered.</p></div>
+    <div class="table-scroll reveal"><table class="dir">
+      <thead><tr><th>Province</th><th>Plate format</th><th>Registering authority</th><th>How to verify officially</th><th>Official site</th></tr></thead>
+      <tbody id="provDirectory"></tbody>
+    </table></div>
+  </section>
 
   <section id="check">
-    <div class="sec-head reveal"><div class="eyebrow"><span class="step-tag">Step 1</span>Fine Check</div><h2>Registration number and fine type</h2><p>Enter the plate number, choose the region, then select every violation that applies. The estimated total appears instantly.</p></div>
+    <div class="sec-head reveal"><div class="eyebrow"><span class="step-tag">Step 1</span>Fine Check</div><h2>Registration number and fine type</h2><p>Enter the plate number, choose the province, then select every violation that applies. The estimated total appears instantly.</p></div>
     <div class="grid">
       <div class="card reveal">
         <h3>Vehicle details</h3><p class="sub">Examples — Sindh: ABC-123 · Punjab: LEA-1234 · Islamabad: ICT-123</p>
         <label for="plate">Registration number</label>
-        <input id="plate" placeholder="e.g. ABC-123" maxlength="12" autocomplete="off" spellcheck="false">
+        <input id="plate" placeholder="e.g. ABC-123" maxlength="14" autocomplete="off" spellcheck="false">
         <div class="err" id="plateErr" role="alert"></div>
         <div class="row">
-          <div><label for="region">Region / province</label>
-            <select id="region"><option value="sindh">Sindh</option><option value="punjab">Punjab</option><option value="kpk">Khyber Pakhtunkhwa</option><option value="ict">Islamabad (ICT)</option></select></div>
+          <div><label for="region">Province</label>
+            <select id="region"><option value="sindh">Sindh</option><option value="punjab">Punjab</option><option value="kpk">Khyber Pakhtunkhwa</option><option value="ict">Islamabad (ICT)</option><option value="balochistan">Balochistan</option></select></div>
           <div><label for="vtype">Vehicle type</label>
             <select id="vtype"><option value="car">Car</option><option value="bike">Motorcycle</option><option value="commercial">Commercial vehicle</option></select></div>
         </div>
@@ -243,31 +269,31 @@ footer a:hover{color:var(--sky)}
           <button class="btn ghost" id="clearBtn" type="button">Clear</button>
         </div>
       </div>
-      <div class="card reveal d1">
+      <div class="card reveal">
         <h3>Your estimate</h3><p class="sub">Your result will appear here. Save it and it is added to your history below.</p>
         <div class="empty-state" id="fineEmpty"><b>No estimate yet</b>Select a fine type and press “Calculate Estimate”.</div>
         <div class="result" id="fineResult" aria-live="polite"></div>
-        <div class="disclaimer"><b>Please note:</b> this is an estimate only. Confirm the actual fine on the official e-challan portal or with the traffic police. Late payment may add extra charges.</div>
+        <div class="disclaimer"><b>Please note:</b> this is an estimate only. Confirm the actual fine on the official portal for your province. Late payment may add extra charges.</div>
       </div>
     </div>
   </section>
 
   <section id="tax">
-    <div class="sec-head reveal"><div class="eyebrow"><span class="step-tag">Step 2</span>Vehicle Tax</div><h2>Annual vehicle tax calculator</h2><p>Enter the engine size and model year to estimate the yearly token tax. Older vehicles usually qualify for a discount, which is included in the estimate.</p></div>
+    <div class="sec-head reveal"><div class="eyebrow"><span class="step-tag">Step 2</span>Vehicle Tax</div><h2>Annual vehicle tax calculator</h2><p>Enter the engine size and model year to estimate the yearly vehicle tax. Older vehicles usually qualify for a discount, which is included in the estimate.</p></div>
     <div class="grid">
       <div class="card reveal">
-        <h3>Tax details</h3><p class="sub">Engine size is printed on the registration book (for example, 1300 cc).</p>
+        <h3>Tax details</h3><p class="sub">Engine size is printed on the registration book or card (for example, 1300 cc).</p>
         <div class="row">
           <div><label for="cc">Engine size (cc)</label><input id="cc" type="number" min="50" max="10000" placeholder="e.g. 1300" inputmode="numeric"></div>
           <div><label for="modelYear">Model year</label><input id="modelYear" type="number" min="1980" max="2027" placeholder="e.g. 2020" inputmode="numeric"></div>
         </div>
         <div class="row">
-          <div><label for="taxRegion">Province</label><select id="taxRegion"><option value="punjab">Punjab</option><option value="sindh">Sindh</option><option value="kpk">Khyber Pakhtunkhwa</option><option value="ict">Islamabad (ICT)</option></select></div>
+          <div><label for="taxRegion">Province</label><select id="taxRegion"><option value="punjab">Punjab</option><option value="sindh">Sindh</option><option value="kpk">Khyber Pakhtunkhwa</option><option value="ict">Islamabad (ICT)</option><option value="balochistan">Balochistan</option></select></div>
           <div><label for="taxYears">Period</label><select id="taxYears"><option value="1">1 year</option><option value="2">2 years</option><option value="3">3 years</option><option value="5">5 years</option></select></div>
         </div>
         <div class="form-actions"><button class="btn" id="tokenBtn" type="button">Calculate Vehicle Tax</button></div>
       </div>
-      <div class="card reveal d1">
+      <div class="card reveal">
         <h3>Tax estimate</h3><p class="sub">If you calculated a fine above, the combined total payable is shown here as well.</p>
         <div class="empty-state" id="tokenEmpty"><b>No tax estimate yet</b>Fill in the engine size and model year to see the amount.</div>
         <div class="result" id="tokenResult" aria-live="polite"></div>
@@ -279,14 +305,14 @@ footer a:hover{color:var(--sky)}
     <div class="sec-head reveal"><div class="eyebrow"><span class="step-tag">Step 3</span>Reminders</div><h2>Document expiry reminder</h2><p>Enter an expiry date and we will tell you how many days remain, plus the date to set a reminder — seven days before expiry.</p></div>
     <div class="grid">
       <div class="card reveal">
-        <h3>Expiry date</h3><p class="sub">Works for tax, fitness, route permit and driving licence renewals.</p>
+        <h3>Expiry date</h3><p class="sub">Works for vehicle tax, fitness, route permit and driving licence renewals.</p>
         <label for="remType">Document</label>
         <select id="remType"><option>Annual Vehicle Tax</option><option>Fitness Certificate</option><option>Route Permit</option><option>Driving Licence</option></select>
         <label for="expiry">Expiry date</label>
         <input id="expiry" type="date">
         <div class="form-actions"><button class="btn sky" id="remBtn" type="button">Check Reminder</button></div>
       </div>
-      <div class="card reveal d1">
+      <div class="card reveal">
         <h3>Reminder result</h3><p class="sub">Choose a date and press “Check Reminder”.</p>
         <div class="empty-state" id="remEmpty"><b>Nothing checked yet</b>Your countdown and reminder date will appear here.</div>
         <div class="result" id="remResult" aria-live="polite"></div>
@@ -297,8 +323,8 @@ footer a:hover{color:var(--sky)}
   <section id="history">
     <div class="sec-head reveal"><div class="eyebrow">Saved Records</div><h2>Your history</h2><p>Records you save stay in this browser only. Nothing is sent to a server.</p></div>
     <div class="card reveal">
-      <div class="table-scroll"><table><thead><tr><th>Date</th><th>Vehicle / Type</th><th>Detail</th><th>Amount</th><th><span class="sr-only">Remove</span></th></tr></thead><tbody id="histBody"></tbody></table></div>
-      <p class="note" id="histEmpty">No records saved yet. Run a calculation above and press “Save Record”.</p>
+      <div class="table-scroll" style="border:0"><table class="hist"><thead><tr><th>Date</th><th>Vehicle / Type</th><th>Detail</th><th>Amount</th><th><span class="sr-only">Remove</span></th></tr></thead><tbody id="histBody"></tbody></table></div>
+      <p class="note" id="histEmpty">No records saved yet. Run a search or calculation above and press “Save Record”.</p>
       <div class="hist-actions">
         <button class="small-btn" id="copyReport" type="button">Copy Report</button>
         <button class="small-btn" id="dlReport" type="button">Download Report</button>
@@ -307,25 +333,15 @@ footer a:hover{color:var(--sky)}
     </div>
   </section>
 
-  <section id="official">
-    <div class="sec-head reveal"><div class="eyebrow">Official Verification</div><h2>Official resources</h2><p>Always check and pay the actual fine through the official channel for your region. These links open the relevant authority in a new tab.</p></div>
-    <div class="links">
-      <a class="link-card reveal" href="https://echallan.psca.gop.pk/" target="_blank" rel="noopener"><span>Punjab · E-Challan</span><h3>PSCA E-Challan Portal</h3><p>Punjab Safe Cities Authority — check fines by registration number.</p><div class="go">Open official portal →</div></a>
-      <a class="link-card reveal d1" href="https://sindhpolice.gov.pk/" target="_blank" rel="noopener"><span>Sindh · Traffic Police</span><h3>Sindh Police</h3><p>Karachi and Sindh traffic information, notices and updates.</p><div class="go">Open official site →</div></a>
-      <a class="link-card reveal d2" href="https://ictp.gov.pk/" target="_blank" rel="noopener"><span>Islamabad · Traffic Police</span><h3>ICT Police</h3><p>Islamabad traffic fines and driving licence services.</p><div class="go">Open official site →</div></a>
-      <a class="link-card reveal d3" href="https://kptrafficpolice.gov.pk/" target="_blank" rel="noopener"><span>Khyber Pakhtunkhwa</span><h3>KP Traffic Police</h3><p>Traffic fine information for Khyber Pakhtunkhwa.</p><div class="go">Open official site →</div></a>
-    </div>
-  </section>
-
-  <section id="faq">
+  <section id="faq" style="border-bottom:0">
     <div class="sec-head reveal"><div class="eyebrow">Questions</div><h2>Frequently asked questions</h2></div>
     <div id="faqList"></div>
-    <div class="disclaimer"><b>Disclaimer:</b> Vehicle Fine Checker by IkramiFy is an estimation tool, not a government website. Fine and tax amounts change over time and vary by region and vehicle class. Before paying, verify the exact amount on the official portal or with your regional traffic police or excise office.</div>
+    <div class="disclaimer"><b>Disclaimer:</b> Vehicle Fine Checker by IkramiFy is an estimation and guidance tool, not a government website. It does not hold vehicle records. Fine and tax amounts change over time and vary by province and vehicle class. Before paying, verify the exact amount on the official portal or with your provincial traffic police or excise office.</div>
   </section>
 </main>
 
 <footer><div class="wrap">
-  <div><b>Vehicle Fine Checker by IkramiFy</b><br>Traffic fine estimates, annual vehicle tax and expiry reminders.</div>
+  <div><b>Vehicle Fine Checker by IkramiFy</b><br>Vehicle search guidance, traffic fine estimates, annual vehicle tax and expiry reminders.</div>
   <div>Built by <b>Ikramullah Soomro</b> · IkramiFy<br><a href="https://github.com/Ikramify" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/ikramullah-soomro/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://linktr.ee/ikramportfolio" target="_blank" rel="noopener">Portfolio</a></div>
 </div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -344,18 +360,82 @@ const VIOLATIONS = [
   {id:"wrongway", name:"Wrong-way driving",        detail:"Driving against traffic flow",  car:2000, bike:1000, commercial:5000},
   {id:"overload", name:"Overloading",              detail:"Excess load or passengers",     car:3000, bike:1000, commercial:10000}
 ];
-const PLATE_RULES = {
-  sindh:  {label:"Sindh",                re:/^[A-Z]{3}-\d{3}$/,                                   hint:"Sindh format looks like ABC-123."},
-  punjab: {label:"Punjab",               re:/^([A-Z]{3}-\d{4}|[A-Z]{3}-\d{2}-\d{4}|[A-Z]{2,3}-\d{3,4})$/, hint:"Punjab format looks like LEA-1234 or ABC-12-3456."},
-  kpk:    {label:"Khyber Pakhtunkhwa",   re:/^[A-Z]{2,3}-\d{3,4}$/,                               hint:"Khyber Pakhtunkhwa format looks like AB-1234 or ABC-123."},
-  ict:    {label:"Islamabad (ICT)",      re:/^(ICT|ID[A-Z]?)-\d{3,4}$/,                           hint:"Islamabad format looks like ICT-123 or IDA-1234."}
+const PROVINCES = {
+  ict: {
+    label:"Islamabad (ICT)", short:"Islamabad",
+    authority:"Excise & Taxation Department, Islamabad Capital Territory",
+    format:"ICT-123 · IDA-1234", example:"ICT-123",
+    re:/^(ICT|ID[A-Z]?)-\d{3,4}$/, hint:"Islamabad format looks like ICT-123 or IDA-1234.",
+    url:"https://islamabadexcise.gov.pk/", portal:"ICT Excise — Online Services",
+    steps:["Open the ICT Excise website and choose Online Services.","Open the Vehicle Services Portal and sign in.","Choose Vehicle Detail Check and enter the registration number exactly as printed."]
+  },
+  sindh: {
+    label:"Sindh", short:"Sindh",
+    authority:"Excise, Taxation & Narcotics Control Department, Sindh",
+    format:"ABC-123", example:"ABC-123",
+    re:/^[A-Z]{3,4}-\d{3,4}$/, hint:"Sindh format looks like ABC-123.",
+    url:"https://excise.gos.pk/", portal:"Excise Sindh — Online Vehicle Verification",
+    steps:["Open Excise Sindh and choose Online Services.","Choose Online Vehicle Verification.","Select Four Wheelers or Two Wheelers, enter the registration number exactly as on the plate, complete the security check and search."]
+  },
+  punjab: {
+    label:"Punjab", short:"Punjab",
+    authority:"Excise, Taxation & Narcotics Control, Punjab (MTMIS) · PSCA E-Challan",
+    format:"LEA-1234 · ABC-12-3456", example:"LEA-1234",
+    re:/^([A-Z]{3}-\d{4}|[A-Z]{3}-\d{2}-\d{4}|[A-Z]{2,3}-\d{3,4})$/, hint:"Punjab format looks like LEA-1234 or ABC-12-3456.",
+    url:"https://echallan.psca.gop.pk/", portal:"PSCA E-Challan Portal",
+    steps:["For traffic fines, open the PSCA E-Challan Portal.","Enter the registration number and your CNIC to view unpaid fines.","For the registration record and tax status, use Punjab Excise MTMIS through the provincial excise office or portal."]
+  },
+  kpk: {
+    label:"Khyber Pakhtunkhwa", short:"KPK",
+    authority:"Excise, Taxation & Narcotics Control, Khyber Pakhtunkhwa · KP Traffic Police",
+    format:"AB-1234 · ABC-123", example:"AB-1234",
+    re:/^[A-Z]{2,3}-\d{3,4}$/, hint:"Khyber Pakhtunkhwa format looks like AB-1234 or ABC-123.",
+    url:"https://kptrafficpolice.gov.pk/", portal:"KP Traffic Police",
+    steps:["Open the KP Traffic Police website for fine information.","For the registration record, contact the provincial Excise office for your district.","Carry the registration book or card and CNIC for an office verification."]
+  },
+  balochistan: {
+    label:"Balochistan", short:"Balochistan",
+    authority:"Excise, Taxation & Anti-Narcotics Department, Balochistan",
+    format:"ABC-123 · AB-1234", example:"ABC-123",
+    re:/^[A-Z]{2,3}-\d{3,4}$/, hint:"Balochistan format looks like ABC-123 or AB-1234.",
+    url:"https://excise.balochistan.gov.pk/", portal:"Balochistan Excise — Online Vehicle Verification",
+    steps:["Open the Balochistan Excise website.","Choose Online Vehicle Verification from the services links on the homepage.","Select the district where the vehicle is registered, enter the registration number and search."]
+  }
 };
-function normalizePlate(v){ return (v||"").toUpperCase().replace(/\s+/g,"").replace(/([A-Z]+)(\d)/,"$1-$2"); }
+const PLATE_RULES = PROVINCES;
+function normalizePlate(v){
+  let p = (v || "").toUpperCase().replace(/\s+/g, "");
+  p = p.replace(/^([A-Z]+)-?(\d{2})-(\d{4})$/, "$1-$2-$3");
+  if(!p.includes("-")) p = p.replace(/([A-Z]+)(\d)/, "$1-$2");
+  return p;
+}
 function validatePlate(plate, region){
-  const p = normalizePlate(plate), rule = PLATE_RULES[region];
+  const p = normalizePlate(plate), rule = PROVINCES[region];
   if(!p) return {ok:false, plate:p, msg:"Please enter the registration number."};
   if(!rule || !rule.re.test(p)) return {ok:false, plate:p, msg:"That format does not match. " + (rule ? rule.hint : "")};
   return {ok:true, plate:p, msg:"Format looks correct — " + rule.label};
+}
+/* Detect the likely province from the plate format. Some formats overlap
+   between provinces, so the result carries a confidence note and the user
+   can always override it with the province selector. */
+function detectProvince(plate, selected){
+  const p = normalizePlate(plate);
+  if(selected && selected !== "auto"){
+    const v = validatePlate(p, selected);
+    return {plate:p, province:selected, ok:v.ok, confidence:"Selected by you", msg:v.msg};
+  }
+  if(!p) return {plate:p, province:null, ok:false, confidence:"", msg:"Please enter the registration number."};
+  if(PROVINCES.ict.re.test(p))
+    return {plate:p, province:"ict", ok:true, confidence:"High — ICT series", msg:"Format looks correct — Islamabad (ICT)"};
+  if(/^[A-Z]{3}-\d{2}-\d{4}$/.test(p) || /^[A-Z]{3}-\d{4}$/.test(p))
+    return {plate:p, province:"punjab", ok:true, confidence:"High — four-digit Punjab series", msg:"Format looks correct — Punjab"};
+  if(/^[A-Z]{3}-\d{3}$/.test(p))
+    return {plate:p, province:"sindh", ok:true, confidence:"Likely — Sindh, Balochistan and KPK use similar series; confirm with the selector if needed", msg:"Format looks correct — Sindh"};
+  if(/^[A-Z]{2}-\d{3,4}$/.test(p))
+    return {plate:p, province:"kpk", ok:true, confidence:"Likely — KPK and Balochistan use similar series; confirm with the selector if needed", msg:"Format looks correct — Khyber Pakhtunkhwa"};
+  if(/^[A-Z]{4}-\d{3}$/.test(p))
+    return {plate:p, province:"sindh", ok:true, confidence:"Likely — newer Sindh series", msg:"Format looks correct — Sindh"};
+  return {plate:p, province:null, ok:false, confidence:"", msg:"That format was not recognised. Check the number and choose the province above."};
 }
 function fineTotal(ids, vtype){
   let total = 0; const items = [];
@@ -371,7 +451,7 @@ function vehicleTax(cc, year, region, years, nowYear){
   if(cc <= 800) base = 1800; else if(cc <= 1000) base = 2500; else if(cc <= 1300) base = 4500;
   else if(cc <= 1600) base = 7000; else if(cc <= 2000) base = 12000; else if(cc <= 3000) base = 25000;
   else base = 45000;
-  const mult = {punjab:1, sindh:0.9, kpk:0.85, ict:1.1}[region] || 1;
+  const mult = {punjab:1, sindh:0.9, kpk:0.85, ict:1.1, balochistan:0.8}[region] || 1;
   const age = Math.max(0, nowYear - year);
   const discount = age >= 10 ? 0.5 : age >= 5 ? 0.25 : 0;
   const annual = Math.round(base * mult * (1 - discount));
@@ -386,10 +466,11 @@ function reminderCalc(expiryStr, today){
   return {ok:true, days, expired: days < 0, reminderDate: rem.toISOString().slice(0,10), expiry: expiryStr};
 }
 const FAQS = [
-  ["Is this an official fine check?", "No. This tool estimates amounts so you know roughly what to expect. The actual fine must be checked by registration number on the official portal for your region — the links are listed above."],
-  ["Why can the real amount differ from the estimate?", "Fines vary by province, vehicle class and how late the payment is. Treat every figure here as an estimate and confirm before paying."],
+  ["Is this an official vehicle or fine check?", "No. This tool reads the plate format, estimates amounts and points you to the official record for your province. The actual registration record and fine must be checked on the official portal listed in the province directory."],
+  ["Why does the search not show the owner name?", "Vehicle records are held by each provincial excise department and are not open to this website. Use the official verification link in your search result to see the registered record."],
+  ["The detected province is wrong. What should I do?", "Some plate series look similar across provinces. Choose your province with the selector above the search box and search again — your selection always overrides detection."],
+  ["Why can the real fine differ from the estimate?", "Fines vary by province, vehicle class and how late the payment is. Treat every figure here as an estimate and confirm before paying."],
   ["Where is the annual vehicle tax paid?", "At the excise office, through a bank, or on your province's online excise portal. Check your provincial excise department for the current process."],
-  ["The plate format is being rejected. What should I do?", "Type the number exactly as it appears on the plate — for example ABC-123 or LEA-1234 — and make sure the correct region is selected."],
   ["Where is my history stored?", "Only in your own browser (localStorage). No record leaves your device, and clearing the history removes it completely."]
 ];
 
@@ -398,16 +479,16 @@ if (typeof document !== "undefined") {
 const $ = id => document.getElementById(id);
 const HISTORY_KEY = "vehicle_fine_history_v2";
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-let selected = new Set(), lastFine = 0, lastTax = 0;
+const TYPE_LABEL = {car:"Car", bike:"Motorcycle", commercial:"Commercial vehicle"};
+let selected = new Set(), lastFine = 0, lastTax = 0, searchProvince = "auto", lastSearch = null;
 
 function toast(message){
   const t = $("toast"); t.textContent = message; t.classList.add("show");
   clearTimeout(t._timer); t._timer = setTimeout(() => t.classList.remove("show"), 2600);
 }
-/* Count a money figure up to its value — calm, short, and skipped for reduced motion. */
 function countUp(el, target){
   if(reducedMotion || target <= 0){ el.textContent = fmt(target); return; }
-  const start = performance.now(), duration = 550;
+  const start = performance.now(), duration = 500;
   (function frame(now){
     const p = Math.min(1, (now - start) / duration), eased = 1 - Math.pow(1 - p, 3);
     el.textContent = fmt(target * eased);
@@ -420,6 +501,93 @@ function showResult(boxId, emptyId, html){
   if(emptyId) $(emptyId).style.display = "none";
   return box;
 }
+function scrollToId(id){ const el = $(id); if(el) el.scrollIntoView({behavior: reducedMotion ? "auto" : "smooth"}); }
+
+/* Plate preview in the hero */
+function syncPlate(plateValue, provinceKey){
+  const p = normalizePlate(plateValue);
+  $("platePreview").textContent = p || "ABC-123";
+  $("plateRegion").textContent = provinceKey && PROVINCES[provinceKey] ? PROVINCES[provinceKey].label : "Pakistan";
+}
+
+/* Province selector + directory */
+const provTabs = $("provTabs");
+[["auto","Auto-detect"]].concat(Object.keys(PROVINCES).map(k => [k, PROVINCES[k].short])).forEach(([key, label]) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "prov-tab" + (key === "auto" ? " sel" : ""); b.textContent = label; b.dataset.prov = key;
+  b.setAttribute("aria-pressed", String(key === "auto"));
+  b.onclick = () => {
+    searchProvince = key;
+    provTabs.querySelectorAll(".prov-tab").forEach(t => {
+      const on = t.dataset.prov === key;
+      t.classList.toggle("sel", on); t.setAttribute("aria-pressed", String(on));
+    });
+    if($("searchPlate").value.trim()) runSearch(false);
+  };
+  provTabs.appendChild(b);
+});
+$("provDirectory").innerHTML = Object.keys(PROVINCES).map(k => {
+  const p = PROVINCES[k];
+  return "<tr><td><b>" + p.label + "</b></td><td class='fmt'>" + p.format + "</td><td>" + p.authority + "</td>" +
+    "<td><ol>" + p.steps.map(s => "<li>" + s + "</li>").join("") + "</ol></td>" +
+    "<td><a href='" + p.url + "' target='_blank' rel='noopener'>" + p.portal + " →</a></td></tr>";
+}).join("");
+
+/* Vehicle search */
+function runSearch(announce){
+  const raw = $("searchPlate").value;
+  const r = detectProvince(raw, searchProvince);
+  $("searchErr").textContent = r.ok ? "" : r.msg;
+  if(!r.plate){ if(announce) toast("Please enter the registration number."); return; }
+  const prov = r.province ? PROVINCES[r.province] : null;
+  syncPlate(r.plate, r.province);
+  $("vehicleEmpty").style.display = "none";
+  lastSearch = r;
+  if(!prov){
+    $("vehicleResult").innerHTML =
+      "<span class='badge bad'>Format not recognised</span>" +
+      "<table class='detail-table'><tr><th>Registration number</th><td>" + r.plate + "</td></tr>" +
+      "<tr><th>Format status</th><td>Not matched</td></tr></table>" +
+      "<p class='note'>" + r.msg + "</p>";
+    return;
+  }
+  const type = $("searchType").value;
+  $("vehicleResult").innerHTML =
+    "<span class='badge " + (r.ok ? "ok" : "bad") + "'>" + (r.ok ? "Format valid" : "Check the format") + "</span>" +
+    "<table class='detail-table'>" +
+    "<tr><th>Registration number</th><td>" + r.plate + "</td></tr>" +
+    "<tr><th>Province</th><td>" + prov.label + "</td></tr>" +
+    "<tr><th>Detection</th><td>" + r.confidence + "</td></tr>" +
+    "<tr><th>Plate format</th><td>" + prov.format + "</td></tr>" +
+    "<tr><th>Vehicle type</th><td>" + TYPE_LABEL[type] + "</td></tr>" +
+    "<tr><th>Registering authority</th><td>" + prov.authority + "</td></tr>" +
+    "<tr><th>Official verification</th><td><a href='" + prov.url + "' target='_blank' rel='noopener'>" + prov.portal + " →</a></td></tr>" +
+    "</table>" +
+    "<h3 style='margin-top:18px;font-size:15px'>Verify the official record</h3>" +
+    "<ol class='steps'>" + prov.steps.map(s => "<li>" + s + "</li>").join("") + "</ol>" +
+    "<div class='hist-actions'>" +
+    "<button class='small-btn' id='goFine' type='button'>Estimate a Fine</button>" +
+    "<button class='small-btn' id='goTax' type='button'>Calculate Vehicle Tax</button>" +
+    "<button class='small-btn' id='goReminder' type='button'>Set Expiry Reminder</button>" +
+    "<button class='small-btn' id='saveSearch' type='button'>Save Record</button></div>";
+  const fillForms = () => {
+    $("plate").value = r.plate; $("region").value = r.province; $("vtype").value = type;
+    $("taxRegion").value = r.province; syncPlate(r.plate, r.province);
+  };
+  $("goFine").onclick = () => { fillForms(); scrollToId("check"); toast("Registration filled in — select the fine type."); };
+  $("goTax").onclick = () => { fillForms(); scrollToId("tax"); toast("Province set — enter engine size and model year."); };
+  $("goReminder").onclick = () => { fillForms(); scrollToId("reminder"); toast("Choose the document expiry date."); };
+  $("saveSearch").onclick = () => saveRecord(r.plate, prov.label + " · " + TYPE_LABEL[type] + " · vehicle search", 0);
+  if(announce) toast("Vehicle details ready — " + prov.label + ".");
+}
+$("searchBtn").onclick = () => runSearch(true);
+$("searchPlate").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); runSearch(true); } });
+$("searchPlate").addEventListener("input", () => syncPlate($("searchPlate").value, searchProvince === "auto" ? null : searchProvince));
+$("searchClear").onclick = () => {
+  $("searchPlate").value = ""; $("searchErr").textContent = "";
+  $("vehicleResult").innerHTML = ""; $("vehicleEmpty").style.display = "block";
+  lastSearch = null; syncPlate("", null); toast("Search cleared.");
+};
 
 /* Violation picker */
 const violBox = $("violations");
@@ -435,17 +603,8 @@ VIOLATIONS.forEach(v => {
   };
   violBox.appendChild(b);
 });
-
-/* Plate preview */
-function syncPlate(){
-  const p = normalizePlate($("plate").value);
-  const preview = $("platePreview");
-  preview.textContent = p || "ABC-123";
-  preview.classList.add("tick"); setTimeout(() => preview.classList.remove("tick"), 120);
-  $("plateRegion").textContent = PLATE_RULES[$("region").value].label;
-}
-$("plate").addEventListener("input", syncPlate);
-$("region").addEventListener("change", syncPlate);
+$("plate").addEventListener("input", () => syncPlate($("plate").value, $("region").value));
+$("region").addEventListener("change", () => syncPlate($("plate").value, $("region").value));
 
 /* History */
 function readHistory(){ try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); } catch(e){ return []; } }
@@ -498,7 +657,7 @@ $("clearBtn").onclick = () => {
   document.querySelectorAll(".viol").forEach(b => { b.classList.remove("sel"); b.setAttribute("aria-pressed","false"); });
   $("plate").value = ""; $("plateErr").textContent = "";
   $("fineResult").className = "result"; $("fineEmpty").style.display = "block";
-  lastFine = 0; syncPlate(); toast("Cleared. Ready for a new check.");
+  lastFine = 0; syncPlate("", null); toast("Cleared. Ready for a new check.");
 };
 
 /* Step 2 — vehicle tax */
@@ -560,7 +719,7 @@ document.querySelectorAll(".faq button").forEach(b => b.onclick = () => {
   b.setAttribute("aria-expanded", String(open));
 });
 
-/* Navigation: mobile menu, header shadow, scrollspy */
+/* Navigation */
 const nav = $("nav"), burger = $("burger");
 burger.onclick = () => {
   const open = nav.classList.toggle("open");
@@ -569,25 +728,21 @@ burger.onclick = () => {
 document.querySelectorAll("#nav a").forEach(a => a.onclick = () => {
   nav.classList.remove("open"); burger.setAttribute("aria-expanded", "false");
 });
-window.addEventListener("scroll", () =>
-  $("siteHeader").classList.toggle("scrolled", window.scrollY > 8), {passive:true});
 const spy = new IntersectionObserver(entries => entries.forEach(e => {
   if(!e.isIntersecting) return;
   document.querySelectorAll("#nav a").forEach(a =>
     a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
 }), {rootMargin:"-40% 0px -55% 0px"});
-["home","check","tax","reminder","history","official","faq"].forEach(id => { const el = $(id); if(el) spy.observe(el); });
-
-/* Reveal on scroll */
+["vehicle","check","tax","reminder","history","faq"].forEach(id => { const el = $(id); if(el) spy.observe(el); });
 const io = new IntersectionObserver(entries => entries.forEach(e => {
   if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
-}), {threshold:.1});
+}), {threshold:.08});
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
-syncPlate();
+syncPlate("", null);
 renderHistory();
 }
-if (typeof module !== "undefined") module.exports = {fmt, VIOLATIONS, PLATE_RULES, normalizePlate, validatePlate, fineTotal, vehicleTax, reminderCalc, FAQS};
+if (typeof module !== "undefined") module.exports = {fmt, VIOLATIONS, PROVINCES, PLATE_RULES, normalizePlate, validatePlate, detectProvince, fineTotal, vehicleTax, reminderCalc, FAQS};
 </script>
 </body>
 </html>
