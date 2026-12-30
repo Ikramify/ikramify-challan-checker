@@ -2,7 +2,7 @@
 
 Search a vehicle registration by province, estimate traffic fines, calculate the annual vehicle tax and track document expiry dates — a clean, fully English web app in the style of an official public-service website, with amounts in Pakistani Rupees (Rs.).
 
-**Live app:** https://ikramify.github.io/ikramify-challan-checker/
+**Live app:** https://vehicle.ikramify.store/
 
 ## What it does
 
